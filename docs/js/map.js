@@ -1,22 +1,17 @@
-document.addEventListener("DOMContentLoaded", () => {
-    // 找出唯一的 Leaflet 地圖
-    let theMap;
-    for (const key in window) {
-        if (window[key] && typeof window[key].flyTo === 'function' && typeof window[key].getCenter === 'function') {
-            theMap = window[key];
-            break;
-        }
-    }
+// app.py 產生地圖時，會把 __MAP_NAME__ 換成 Folium 實際使用的變數名稱（m.get_name()）。
+// 這個檔案本身不會被瀏覽器直接載入，內容會被內嵌進 docs/map.html。
+(function () {
+  "use strict";
 
-    if (!theMap) {
-        console.error("找不到地圖實例！");
-        return;
-    }
+  var mapName = "__MAP_NAME__";
 
-    window.addEventListener("message", (event) => {
-        if (event.data.type === "flyTo") {
-            const { lat, lng, zoom } = event.data;
-            theMap.flyTo([lat, lng], zoom);
-        }
-    });
-});
+  window.addEventListener("message", function (event) {
+    if (!event.data || event.data.type !== "flyTo") return;
+
+    // 直接指定名稱，不再掃描 window 猜哪個物件是地圖
+    var map = window[mapName];
+    if (!map || typeof map.flyTo !== "function") return;
+
+    map.flyTo([event.data.lat, event.data.lng], event.data.zoom);
+  });
+})();

@@ -5,11 +5,8 @@
     <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
     <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
-    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
@@ -17,7 +14,7 @@
             <meta name="viewport" content="width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
             <style>
-                #map_498841fa3f5e053d280f381021fa9220 {
+                #map_1 {
                     position: relative;
                     width: 100.0%;
                     height: 100.0%;
@@ -121,38 +118,14 @@
 <body>
     
     
-            <div class="folium-map" id="map_498841fa3f5e053d280f381021fa9220" ></div>
+            <div class="folium-map" id="map_1" ></div>
         
-<script id="custom-map-script">
-document.addEventListener("DOMContentLoaded", () => {
-    // 找出唯一的 Leaflet 地圖
-    let theMap;
-    for (const key in window) {
-        if (window[key] && typeof window[key].flyTo === 'function' && typeof window[key].getCenter === 'function') {
-            theMap = window[key];
-            break;
-        }
-    }
-
-    if (!theMap) {
-        console.error("找不到地圖實例！");
-        return;
-    }
-
-    window.addEventListener("message", (event) => {
-        if (event.data.type === "flyTo") {
-            const { lat, lng, zoom } = event.data;
-            theMap.flyTo([lat, lng], zoom);
-        }
-    });
-});
-</script>
 </body>
 <script>
     
     
-            var map_498841fa3f5e053d280f381021fa9220 = L.map(
-                "map_498841fa3f5e053d280f381021fa9220",
+            var map_1 = L.map(
+                "map_1",
                 {
                     center: [47.0, 5.0],
                     crs: L.CRS.EPSG3857,
@@ -169,7 +142,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
         
     
-            var tile_layer_3d4910ff9fb381910b6ce831ba5b9a3c = L.tileLayer(
+            var tile_layer_1 = L.tileLayer(
                 "https://tile.jawg.io/jawg-light/{z}/{x}/{y}{r}.png?access-token=Z31fVQ0pfbHIKPxrAXsQkLlEBYUDxZUK1p46RcHSaEn0ikq6f2UisM5dFliZ9SM9",
                 {
   "minZoom": 0,
@@ -186,51 +159,51 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         
     
-            tile_layer_3d4910ff9fb381910b6ce831ba5b9a3c.addTo(map_498841fa3f5e053d280f381021fa9220);
+            tile_layer_1.addTo(map_1);
         
     
-            var marker_cluster_3fc8011bdb13faba2fce94b1639128ca = L.markerClusterGroup(
+            var marker_cluster_1 = L.markerClusterGroup(
                 {
 }
             );
         
     
-            var marker_2a6c90d93fcfc6be197179fe04c84602 = L.marker(
+            var marker_1 = L.marker(
                 [45.445141, 12.326502],
                 {
 }
-            ).addTo(marker_cluster_3fc8011bdb13faba2fce94b1639128ca);
+            ).addTo(marker_cluster_1);
         
     
-            var icon_9c39c3c5549211808412bcfc8880a3c8 = L.AwesomeMarkers.icon(
+            var icon_1 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "beige",
   "iconColor": "white",
   "icon": "leaf",
-  "prefix": "glyphicon",
+  "prefix": "fa",
   "extraClasses": "fa-rotate-0",
 }
             );
         
     
-        var popup_9fedd9912fd9bdf03c8a94209d450a43 = L.popup({
+        var popup_1 = L.popup({
   "maxWidth": "100%",
 });
 
         
             
-                var html_315fb8b3f34d87944f7d1e10f33882c4 = $(`<div id="html_315fb8b3f34d87944f7d1e10f33882c4" style="width: 100.0%; height: 100.0%;"><a href="details/1644.html" target="details-frame">打開記憶</a></div>`)[0];
-                popup_9fedd9912fd9bdf03c8a94209d450a43.setContent(html_315fb8b3f34d87944f7d1e10f33882c4);
+                var html_1 = $(`<div id="html_1" style="width: 100.0%; height: 100.0%;"><a href="details/1644.html" target="details-frame">打開記憶</a></div>`)[0];
+                popup_1.setContent(html_1);
             
         
 
-        marker_2a6c90d93fcfc6be197179fe04c84602.bindPopup(popup_9fedd9912fd9bdf03c8a94209d450a43)
+        marker_1.bindPopup(popup_1)
         ;
 
         
     
     
-            marker_2a6c90d93fcfc6be197179fe04c84602.bindTooltip(
+            marker_1.bindTooltip(
                 `<div>
                      1644 — 出生
                  </div>`,
@@ -240,45 +213,45 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         
     
-                marker_2a6c90d93fcfc6be197179fe04c84602.setIcon(icon_9c39c3c5549211808412bcfc8880a3c8);
+                marker_1.setIcon(icon_1);
             
     
-            var marker_dfa1c593e71d5cb2bbda9b2ab84ec26a = L.marker(
+            var marker_2 = L.marker(
                 [45.431009, 12.334718],
                 {
 }
-            ).addTo(marker_cluster_3fc8011bdb13faba2fce94b1639128ca);
+            ).addTo(marker_cluster_1);
         
     
-            var icon_f0e32b9952d6090161e604ceeff813a8 = L.AwesomeMarkers.icon(
+            var icon_2 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "beige",
   "iconColor": "white",
-  "icon": "tint",
-  "prefix": "glyphicon",
+  "icon": "droplet",
+  "prefix": "fa",
   "extraClasses": "fa-rotate-0",
 }
             );
         
     
-        var popup_363f67e453144ebf9dbe4fe3e509b69c = L.popup({
+        var popup_2 = L.popup({
   "maxWidth": "100%",
 });
 
         
             
-                var html_b6b34919f1255ebe30c0fef494911762 = $(`<div id="html_b6b34919f1255ebe30c0fef494911762" style="width: 100.0%; height: 100.0%;"><a href="details/1660.html" target="details-frame">打開記憶</a></div>`)[0];
-                popup_363f67e453144ebf9dbe4fe3e509b69c.setContent(html_b6b34919f1255ebe30c0fef494911762);
+                var html_2 = $(`<div id="html_2" style="width: 100.0%; height: 100.0%;"><a href="details/1660.html" target="details-frame">打開記憶</a></div>`)[0];
+                popup_2.setContent(html_2);
             
         
 
-        marker_dfa1c593e71d5cb2bbda9b2ab84ec26a.bindPopup(popup_363f67e453144ebf9dbe4fe3e509b69c)
+        marker_2.bindPopup(popup_2)
         ;
 
         
     
     
-            marker_dfa1c593e71d5cb2bbda9b2ab84ec26a.bindTooltip(
+            marker_2.bindTooltip(
                 `<div>
                      1660 — 他的人生停在……
                  </div>`,
@@ -288,45 +261,45 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         
     
-                marker_dfa1c593e71d5cb2bbda9b2ab84ec26a.setIcon(icon_f0e32b9952d6090161e604ceeff813a8);
+                marker_2.setIcon(icon_2);
             
     
-            var marker_01f9b62492398b252bfd51c5ee321e4b = L.marker(
+            var marker_3 = L.marker(
                 [45.449763, 12.323427],
                 {
 }
-            ).addTo(marker_cluster_3fc8011bdb13faba2fce94b1639128ca);
+            ).addTo(marker_cluster_1);
         
     
-            var icon_bed5155b28eccb8a4e103f6682410013 = L.AwesomeMarkers.icon(
+            var icon_3 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "beige",
   "iconColor": "white",
   "icon": "fire",
-  "prefix": "glyphicon",
+  "prefix": "fa",
   "extraClasses": "fa-rotate-0",
 }
             );
         
     
-        var popup_3c4e706fb5b5b16cfc6423f4f7d12535 = L.popup({
+        var popup_3 = L.popup({
   "maxWidth": "100%",
 });
 
         
             
-                var html_8759b1b4163ebdfc187f82f4bfcb09c7 = $(`<div id="html_8759b1b4163ebdfc187f82f4bfcb09c7" style="width: 100.0%; height: 100.0%;"><a href="details/1683.html" target="details-frame">打開記憶</a></div>`)[0];
-                popup_3c4e706fb5b5b16cfc6423f4f7d12535.setContent(html_8759b1b4163ebdfc187f82f4bfcb09c7);
+                var html_3 = $(`<div id="html_3" style="width: 100.0%; height: 100.0%;"><a href="details/1683.html" target="details-frame">打開記憶</a></div>`)[0];
+                popup_3.setContent(html_3);
             
         
 
-        marker_01f9b62492398b252bfd51c5ee321e4b.bindPopup(popup_3c4e706fb5b5b16cfc6423f4f7d12535)
+        marker_3.bindPopup(popup_3)
         ;
 
         
     
     
-            marker_01f9b62492398b252bfd51c5ee321e4b.bindTooltip(
+            marker_3.bindTooltip(
                 `<div>
                      1683 — 在焰火中化成一團焦黑
                  </div>`,
@@ -336,45 +309,45 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         
     
-                marker_01f9b62492398b252bfd51c5ee321e4b.setIcon(icon_bed5155b28eccb8a4e103f6682410013);
+                marker_3.setIcon(icon_3);
             
     
-            var marker_af1360f6a3576b8fabafa0225e147f6e = L.marker(
+            var marker_4 = L.marker(
                 [44.4598426, 8.6865303],
                 {
 }
-            ).addTo(marker_cluster_3fc8011bdb13faba2fce94b1639128ca);
+            ).addTo(marker_cluster_1);
         
     
-            var icon_d81fd249075a390cb3fda467ae89b320 = L.AwesomeMarkers.icon(
+            var icon_4 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "darkgreen",
   "iconColor": "white",
   "icon": "hourglass",
-  "prefix": "glyphicon",
+  "prefix": "fa",
   "extraClasses": "fa-rotate-0",
 }
             );
         
     
-        var popup_eed8dfd0f9c3e30908b1dfa185856eea = L.popup({
+        var popup_4 = L.popup({
   "maxWidth": "100%",
 });
 
         
             
-                var html_c1bcf1b08e76797ff3f0d1958c9cd67b = $(`<div id="html_c1bcf1b08e76797ff3f0d1958c9cd67b" style="width: 100.0%; height: 100.0%;"><a href="details/1694.html" target="details-frame">打開記憶</a></div>`)[0];
-                popup_eed8dfd0f9c3e30908b1dfa185856eea.setContent(html_c1bcf1b08e76797ff3f0d1958c9cd67b);
+                var html_4 = $(`<div id="html_4" style="width: 100.0%; height: 100.0%;"><a href="details/1694.html" target="details-frame">打開記憶</a></div>`)[0];
+                popup_4.setContent(html_4);
             
         
 
-        marker_af1360f6a3576b8fabafa0225e147f6e.bindPopup(popup_eed8dfd0f9c3e30908b1dfa185856eea)
+        marker_4.bindPopup(popup_4)
         ;
 
         
     
     
-            marker_af1360f6a3576b8fabafa0225e147f6e.bindTooltip(
+            marker_4.bindTooltip(
                 `<div>
                      1694 — 不如沉到海底
                  </div>`,
@@ -384,45 +357,45 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         
     
-                marker_af1360f6a3576b8fabafa0225e147f6e.setIcon(icon_d81fd249075a390cb3fda467ae89b320);
+                marker_4.setIcon(icon_4);
             
     
-            var marker_73968ac9c562a36bb8d5861f59525856 = L.marker(
+            var marker_5 = L.marker(
                 [48.078136, 7.357927],
                 {
 }
-            ).addTo(marker_cluster_3fc8011bdb13faba2fce94b1639128ca);
+            ).addTo(marker_cluster_1);
         
     
-            var icon_782cad65e0b2fa12d06b2641d613f352 = L.AwesomeMarkers.icon(
+            var icon_5 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "beige",
   "iconColor": "white",
-  "icon": "eye-open",
-  "prefix": "glyphicon",
+  "icon": "eye",
+  "prefix": "fa",
   "extraClasses": "fa-rotate-0",
 }
             );
         
     
-        var popup_8c91cad0b4ec30cda8bc967403728da9 = L.popup({
+        var popup_5 = L.popup({
   "maxWidth": "100%",
 });
 
         
             
-                var html_af5bfe53dd73a641687cf7b87f039cc7 = $(`<div id="html_af5bfe53dd73a641687cf7b87f039cc7" style="width: 100.0%; height: 100.0%;"><a href="details/1725.html" target="details-frame">打開記憶</a></div>`)[0];
-                popup_8c91cad0b4ec30cda8bc967403728da9.setContent(html_af5bfe53dd73a641687cf7b87f039cc7);
+                var html_5 = $(`<div id="html_5" style="width: 100.0%; height: 100.0%;"><a href="details/1725.html" target="details-frame">打開記憶</a></div>`)[0];
+                popup_5.setContent(html_5);
             
         
 
-        marker_73968ac9c562a36bb8d5861f59525856.bindPopup(popup_8c91cad0b4ec30cda8bc967403728da9)
+        marker_5.bindPopup(popup_5)
         ;
 
         
     
     
-            marker_73968ac9c562a36bb8d5861f59525856.bindTooltip(
+            marker_5.bindTooltip(
                 `<div>
                      1725 — 他一直待在閣樓看著窗外
                  </div>`,
@@ -432,45 +405,45 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         
     
-                marker_73968ac9c562a36bb8d5861f59525856.setIcon(icon_782cad65e0b2fa12d06b2641d613f352);
+                marker_5.setIcon(icon_5);
             
     
-            var marker_1b0bcdbadc5d20db62855b4bb0e5d73e = L.marker(
+            var marker_6 = L.marker(
                 [38.7084, -9.1378],
                 {
 }
-            ).addTo(marker_cluster_3fc8011bdb13faba2fce94b1639128ca);
+            ).addTo(marker_cluster_1);
         
     
-            var icon_341804068cee16482bea9fc32043feff = L.AwesomeMarkers.icon(
+            var icon_6 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "beige",
   "iconColor": "white",
-  "icon": "adjust",
-  "prefix": "glyphicon",
+  "icon": "circle-half-stroke",
+  "prefix": "fa",
   "extraClasses": "fa-rotate-0",
 }
             );
         
     
-        var popup_8f7210a026c4c13c13220555cffb14a2 = L.popup({
+        var popup_6 = L.popup({
   "maxWidth": "100%",
 });
 
         
             
-                var html_e678e903fa1f72a000c1b09d35a73872 = $(`<div id="html_e678e903fa1f72a000c1b09d35a73872" style="width: 100.0%; height: 100.0%;"><a href="details/1728.html" target="details-frame">打開記憶</a></div>`)[0];
-                popup_8f7210a026c4c13c13220555cffb14a2.setContent(html_e678e903fa1f72a000c1b09d35a73872);
+                var html_6 = $(`<div id="html_6" style="width: 100.0%; height: 100.0%;"><a href="details/1728.html" target="details-frame">打開記憶</a></div>`)[0];
+                popup_6.setContent(html_6);
             
         
 
-        marker_1b0bcdbadc5d20db62855b4bb0e5d73e.bindPopup(popup_8f7210a026c4c13c13220555cffb14a2)
+        marker_6.bindPopup(popup_6)
         ;
 
         
     
     
-            marker_1b0bcdbadc5d20db62855b4bb0e5d73e.bindTooltip(
+            marker_6.bindTooltip(
                 `<div>
                      1728 — 那個英國人接手了他
                  </div>`,
@@ -480,45 +453,45 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         
     
-                marker_1b0bcdbadc5d20db62855b4bb0e5d73e.setIcon(icon_341804068cee16482bea9fc32043feff);
+                marker_6.setIcon(icon_6);
             
     
-            var marker_d96f5fe67d885970134b91f5301c9763 = L.marker(
+            var marker_7 = L.marker(
                 [51.3694, -2.3428],
                 {
 }
-            ).addTo(marker_cluster_3fc8011bdb13faba2fce94b1639128ca);
+            ).addTo(marker_cluster_1);
         
     
-            var icon_f2771fb24edfc1d3f1c1685c01eb8e31 = L.AwesomeMarkers.icon(
+            var icon_7 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "beige",
   "iconColor": "white",
   "icon": "italic",
-  "prefix": "glyphicon",
+  "prefix": "fa",
   "extraClasses": "fa-rotate-0",
 }
             );
         
     
-        var popup_1ba109ca898f4353fcd288498e3682b7 = L.popup({
+        var popup_7 = L.popup({
   "maxWidth": "100%",
 });
 
         
             
-                var html_46734d69fb01765525cbd79de32fb2fa = $(`<div id="html_46734d69fb01765525cbd79de32fb2fa" style="width: 100.0%; height: 100.0%;"><a href="details/1763.html" target="details-frame">打開記憶</a></div>`)[0];
-                popup_1ba109ca898f4353fcd288498e3682b7.setContent(html_46734d69fb01765525cbd79de32fb2fa);
+                var html_7 = $(`<div id="html_7" style="width: 100.0%; height: 100.0%;"><a href="details/1763.html" target="details-frame">打開記憶</a></div>`)[0];
+                popup_7.setContent(html_7);
             
         
 
-        marker_d96f5fe67d885970134b91f5301c9763.bindPopup(popup_1ba109ca898f4353fcd288498e3682b7)
+        marker_7.bindPopup(popup_7)
         ;
 
         
     
     
-            marker_d96f5fe67d885970134b91f5301c9763.bindTooltip(
+            marker_7.bindTooltip(
                 `<div>
                      1763 — 應當明白無法獲得救贖
                  </div>`,
@@ -528,45 +501,45 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         
     
-                marker_d96f5fe67d885970134b91f5301c9763.setIcon(icon_f2771fb24edfc1d3f1c1685c01eb8e31);
+                marker_7.setIcon(icon_7);
             
     
-            var marker_86bfb958c290af2557a4558cb247aa16 = L.marker(
+            var marker_8 = L.marker(
                 [51.5205, -0.1227],
                 {
 }
-            ).addTo(marker_cluster_3fc8011bdb13faba2fce94b1639128ca);
+            ).addTo(marker_cluster_1);
         
     
-            var icon_94068143a9b9447472290bf2c2a805e0 = L.AwesomeMarkers.icon(
+            var icon_8 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "beige",
   "iconColor": "white",
-  "icon": "cog",
-  "prefix": "glyphicon",
+  "icon": "gear",
+  "prefix": "fa",
   "extraClasses": "fa-rotate-0",
 }
             );
         
     
-        var popup_718c6c6cf715acaeb7e571b57461dbb1 = L.popup({
+        var popup_8 = L.popup({
   "maxWidth": "100%",
 });
 
         
             
-                var html_ecaf0d153a8f15fdab69624c7a0160df = $(`<div id="html_ecaf0d153a8f15fdab69624c7a0160df" style="width: 100.0%; height: 100.0%;"><a href="details/1770_1.html" target="details-frame">打開記憶</a></div>`)[0];
-                popup_718c6c6cf715acaeb7e571b57461dbb1.setContent(html_ecaf0d153a8f15fdab69624c7a0160df);
+                var html_8 = $(`<div id="html_8" style="width: 100.0%; height: 100.0%;"><a href="details/1770_1.html" target="details-frame">打開記憶</a></div>`)[0];
+                popup_8.setContent(html_8);
             
         
 
-        marker_86bfb958c290af2557a4558cb247aa16.bindPopup(popup_718c6c6cf715acaeb7e571b57461dbb1)
+        marker_8.bindPopup(popup_8)
         ;
 
         
     
     
-            marker_86bfb958c290af2557a4558cb247aa16.bindTooltip(
+            marker_8.bindTooltip(
                 `<div>
                      1770 — 為醫學做出貢獻？
                  </div>`,
@@ -576,45 +549,45 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         
     
-                marker_86bfb958c290af2557a4558cb247aa16.setIcon(icon_94068143a9b9447472290bf2c2a805e0);
+                marker_8.setIcon(icon_8);
             
     
-            var marker_8d4dc36e05ab024659e143e10a894547 = L.marker(
+            var marker_9 = L.marker(
                 [39.9526, -75.1652],
                 {
 }
-            ).addTo(marker_cluster_3fc8011bdb13faba2fce94b1639128ca);
+            ).addTo(marker_cluster_1);
         
     
-            var icon_a9c2471078b3360f9b6c00fcda7f6485 = L.AwesomeMarkers.icon(
+            var icon_9 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "beige",
   "iconColor": "white",
-  "icon": "cog",
-  "prefix": "glyphicon",
+  "icon": "gear",
+  "prefix": "fa",
   "extraClasses": "fa-rotate-0",
 }
             );
         
     
-        var popup_41a5caa27177cf5afc39f1d7e9a2fa12 = L.popup({
+        var popup_9 = L.popup({
   "maxWidth": "100%",
 });
 
         
             
-                var html_298e76bcdaf372bd289ef36c39829edb = $(`<div id="html_298e76bcdaf372bd289ef36c39829edb" style="width: 100.0%; height: 100.0%;"><a href="details/1770_2.html" target="details-frame">打開記憶</a></div>`)[0];
-                popup_41a5caa27177cf5afc39f1d7e9a2fa12.setContent(html_298e76bcdaf372bd289ef36c39829edb);
+                var html_9 = $(`<div id="html_9" style="width: 100.0%; height: 100.0%;"><a href="details/1770_2.html" target="details-frame">打開記憶</a></div>`)[0];
+                popup_9.setContent(html_9);
             
         
 
-        marker_8d4dc36e05ab024659e143e10a894547.bindPopup(popup_41a5caa27177cf5afc39f1d7e9a2fa12)
+        marker_9.bindPopup(popup_9)
         ;
 
         
     
     
-            marker_8d4dc36e05ab024659e143e10a894547.bindTooltip(
+            marker_9.bindTooltip(
                 `<div>
                      1770 — 被支解帶往大洋彼岸
                  </div>`,
@@ -624,45 +597,45 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         
     
-                marker_8d4dc36e05ab024659e143e10a894547.setIcon(icon_a9c2471078b3360f9b6c00fcda7f6485);
+                marker_9.setIcon(icon_9);
             
     
-            var marker_011f3b3ad6d52928891e4fa4d66bb27a = L.marker(
+            var marker_10 = L.marker(
                 [39.1031, -84.512],
                 {
 }
-            ).addTo(marker_cluster_3fc8011bdb13faba2fce94b1639128ca);
+            ).addTo(marker_cluster_1);
         
     
-            var icon_14b9f0c74878d325a5480b252aa4ce07 = L.AwesomeMarkers.icon(
+            var icon_10 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "beige",
   "iconColor": "white",
-  "icon": "plus-sign",
-  "prefix": "glyphicon",
+  "icon": "plus",
+  "prefix": "fa",
   "extraClasses": "fa-rotate-0",
 }
             );
         
     
-        var popup_e173b02c2f14683db02598ebf401bda0 = L.popup({
+        var popup_10 = L.popup({
   "maxWidth": "100%",
 });
 
         
             
-                var html_f9744b07bdf9e205cffdfb7c5d5c7cc9 = $(`<div id="html_f9744b07bdf9e205cffdfb7c5d5c7cc9" style="width: 100.0%; height: 100.0%;"><a href="details/1780.html" target="details-frame">打開記憶</a></div>`)[0];
-                popup_e173b02c2f14683db02598ebf401bda0.setContent(html_f9744b07bdf9e205cffdfb7c5d5c7cc9);
+                var html_10 = $(`<div id="html_10" style="width: 100.0%; height: 100.0%;"><a href="details/1780.html" target="details-frame">打開記憶</a></div>`)[0];
+                popup_10.setContent(html_10);
             
         
 
-        marker_011f3b3ad6d52928891e4fa4d66bb27a.bindPopup(popup_e173b02c2f14683db02598ebf401bda0)
+        marker_10.bindPopup(popup_10)
         ;
 
         
     
     
-            marker_011f3b3ad6d52928891e4fa4d66bb27a.bindTooltip(
+            marker_10.bindTooltip(
                 `<div>
                      1780 — 這份餽贈他想延續下去
                  </div>`,
@@ -672,45 +645,45 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         
     
-                marker_011f3b3ad6d52928891e4fa4d66bb27a.setIcon(icon_14b9f0c74878d325a5480b252aa4ce07);
+                marker_10.setIcon(icon_10);
             
     
-            var marker_d8533a25c447d65733c46cd6e83b7f39 = L.marker(
+            var marker_11 = L.marker(
                 [42.1814979, -89.1351954],
                 {
 }
-            ).addTo(marker_cluster_3fc8011bdb13faba2fce94b1639128ca);
+            ).addTo(marker_cluster_1);
         
     
-            var icon_10d3dd54eb8580b77c9962e6e1f66325 = L.AwesomeMarkers.icon(
+            var icon_11 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "beige",
   "iconColor": "white",
-  "icon": "grain",
-  "prefix": "glyphicon",
+  "icon": "seedling",
+  "prefix": "fa",
   "extraClasses": "fa-rotate-0",
 }
             );
         
     
-        var popup_8c9b1b5e476932350a9d22a8e5807318 = L.popup({
+        var popup_11 = L.popup({
   "maxWidth": "100%",
 });
 
         
             
-                var html_0ae293d47acf8e1d105a7eca86cb6efa = $(`<div id="html_0ae293d47acf8e1d105a7eca86cb6efa" style="width: 100.0%; height: 100.0%;"><a href="details/1810.html" target="details-frame">打開記憶</a></div>`)[0];
-                popup_8c9b1b5e476932350a9d22a8e5807318.setContent(html_0ae293d47acf8e1d105a7eca86cb6efa);
+                var html_11 = $(`<div id="html_11" style="width: 100.0%; height: 100.0%;"><a href="details/1810.html" target="details-frame">打開記憶</a></div>`)[0];
+                popup_11.setContent(html_11);
             
         
 
-        marker_d8533a25c447d65733c46cd6e83b7f39.bindPopup(popup_8c9b1b5e476932350a9d22a8e5807318)
+        marker_11.bindPopup(popup_11)
         ;
 
         
     
     
-            marker_d8533a25c447d65733c46cd6e83b7f39.bindTooltip(
+            marker_11.bindTooltip(
                 `<div>
                      1810 — 這段時間如同夢境
                  </div>`,
@@ -720,45 +693,45 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         
     
-                marker_d8533a25c447d65733c46cd6e83b7f39.setIcon(icon_10d3dd54eb8580b77c9962e6e1f66325);
+                marker_11.setIcon(icon_11);
             
     
-            var marker_3fa7624a7c439644b8cd4c4c3d2ae2b1 = L.marker(
+            var marker_12 = L.marker(
                 [42.181371, -89.134199],
                 {
 }
-            ).addTo(marker_cluster_3fc8011bdb13faba2fce94b1639128ca);
+            ).addTo(marker_cluster_1);
         
     
-            var icon_ef9b13a36f69bf73e78a97cd514a4c04 = L.AwesomeMarkers.icon(
+            var icon_12 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "darkgreen",
   "iconColor": "white",
   "icon": "bookmark",
-  "prefix": "glyphicon",
+  "prefix": "fa",
   "extraClasses": "fa-rotate-0",
 }
             );
         
     
-        var popup_91d3440b399400e0f3f164ee7babd09d = L.popup({
+        var popup_12 = L.popup({
   "maxWidth": "100%",
 });
 
         
             
-                var html_275779f39f3348203909192d09cbd806 = $(`<div id="html_275779f39f3348203909192d09cbd806" style="width: 100.0%; height: 100.0%;"><a href="details/novel_1.html" target="details-frame">打開記憶</a></div>`)[0];
-                popup_91d3440b399400e0f3f164ee7babd09d.setContent(html_275779f39f3348203909192d09cbd806);
+                var html_12 = $(`<div id="html_12" style="width: 100.0%; height: 100.0%;"><a href="details/novel_1.html" target="details-frame">打開記憶</a></div>`)[0];
+                popup_12.setContent(html_12);
             
         
 
-        marker_3fa7624a7c439644b8cd4c4c3d2ae2b1.bindPopup(popup_91d3440b399400e0f3f164ee7babd09d)
+        marker_12.bindPopup(popup_12)
         ;
 
         
     
     
-            marker_3fa7624a7c439644b8cd4c4c3d2ae2b1.bindTooltip(
+            marker_12.bindTooltip(
                 `<div>
                      1820 — C大調
                  </div>`,
@@ -768,45 +741,45 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         
     
-                marker_3fa7624a7c439644b8cd4c4c3d2ae2b1.setIcon(icon_ef9b13a36f69bf73e78a97cd514a4c04);
+                marker_12.setIcon(icon_12);
             
     
-            var marker_3fe020925906d5d014a06d0b932eecf3 = L.marker(
+            var marker_13 = L.marker(
                 [32.3527, -90.8779],
                 {
 }
-            ).addTo(marker_cluster_3fc8011bdb13faba2fce94b1639128ca);
+            ).addTo(marker_cluster_1);
         
     
-            var icon_895e5bce4d760fc1895620202e80dc60 = L.AwesomeMarkers.icon(
+            var icon_13 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "darkgreen",
   "iconColor": "white",
   "icon": "bookmark",
-  "prefix": "glyphicon",
+  "prefix": "fa",
   "extraClasses": "fa-rotate-0",
 }
             );
         
     
-        var popup_4480918877cbfeea1432d183f4e58bc4 = L.popup({
+        var popup_13 = L.popup({
   "maxWidth": "100%",
 });
 
         
             
-                var html_10770a7964fc1556f721cbed10d450ba = $(`<div id="html_10770a7964fc1556f721cbed10d450ba" style="width: 100.0%; height: 100.0%;"><a href="details/novel_2.html" target="details-frame">打開記憶</a></div>`)[0];
-                popup_4480918877cbfeea1432d183f4e58bc4.setContent(html_10770a7964fc1556f721cbed10d450ba);
+                var html_13 = $(`<div id="html_13" style="width: 100.0%; height: 100.0%;"><a href="details/novel_2.html" target="details-frame">打開記憶</a></div>`)[0];
+                popup_13.setContent(html_13);
             
         
 
-        marker_3fe020925906d5d014a06d0b932eecf3.bindPopup(popup_4480918877cbfeea1432d183f4e58bc4)
+        marker_13.bindPopup(popup_13)
         ;
 
         
     
     
-            marker_3fe020925906d5d014a06d0b932eecf3.bindTooltip(
+            marker_13.bindTooltip(
                 `<div>
                      1851 — 餘燼
                  </div>`,
@@ -816,45 +789,45 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         
     
-                marker_3fe020925906d5d014a06d0b932eecf3.setIcon(icon_895e5bce4d760fc1895620202e80dc60);
+                marker_13.setIcon(icon_13);
             
     
-            var marker_4679884d7ad82bcc6e26124ce33ce0fb = L.marker(
+            var marker_14 = L.marker(
                 [42.273119, -89.090549],
                 {
 }
-            ).addTo(marker_cluster_3fc8011bdb13faba2fce94b1639128ca);
+            ).addTo(marker_cluster_1);
         
     
-            var icon_9decbd71214bc17c848c0778157f4518 = L.AwesomeMarkers.icon(
+            var icon_14 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "darkgreen",
   "iconColor": "white",
   "icon": "bookmark",
-  "prefix": "glyphicon",
+  "prefix": "fa",
   "extraClasses": "fa-rotate-0",
 }
             );
         
     
-        var popup_5fa7f4cf7749739038746c2fa9da3347 = L.popup({
+        var popup_14 = L.popup({
   "maxWidth": "100%",
 });
 
         
             
-                var html_75c3ec5ef7c122207d182f68c05601d9 = $(`<div id="html_75c3ec5ef7c122207d182f68c05601d9" style="width: 100.0%; height: 100.0%;"><a href="details/novel_3.html" target="details-frame">打開記憶</a></div>`)[0];
-                popup_5fa7f4cf7749739038746c2fa9da3347.setContent(html_75c3ec5ef7c122207d182f68c05601d9);
+                var html_14 = $(`<div id="html_14" style="width: 100.0%; height: 100.0%;"><a href="details/novel_3.html" target="details-frame">打開記憶</a></div>`)[0];
+                popup_14.setContent(html_14);
             
         
 
-        marker_4679884d7ad82bcc6e26124ce33ce0fb.bindPopup(popup_5fa7f4cf7749739038746c2fa9da3347)
+        marker_14.bindPopup(popup_14)
         ;
 
         
     
     
-            marker_4679884d7ad82bcc6e26124ce33ce0fb.bindTooltip(
+            marker_14.bindTooltip(
                 `<div>
                      1852 — 詞彙
                  </div>`,
@@ -864,45 +837,45 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         
     
-                marker_4679884d7ad82bcc6e26124ce33ce0fb.setIcon(icon_9decbd71214bc17c848c0778157f4518);
+                marker_14.setIcon(icon_14);
             
     
-            var marker_91171dc708f00309433535f17cfc0cb7 = L.marker(
+            var marker_15 = L.marker(
                 [42.167316, -89.144168],
                 {
 }
-            ).addTo(marker_cluster_3fc8011bdb13faba2fce94b1639128ca);
+            ).addTo(marker_cluster_1);
         
     
-            var icon_c064d8023d9d31cb646fcf1ac8a5f18c = L.AwesomeMarkers.icon(
+            var icon_15 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "darkgreen",
   "iconColor": "white",
   "icon": "bookmark",
-  "prefix": "glyphicon",
+  "prefix": "fa",
   "extraClasses": "fa-rotate-0",
 }
             );
         
     
-        var popup_2a46d257b4b409c386bd1803dd2a9edd = L.popup({
+        var popup_15 = L.popup({
   "maxWidth": "100%",
 });
 
         
             
-                var html_1f218b2a5726d4a1f4f461afed05080a = $(`<div id="html_1f218b2a5726d4a1f4f461afed05080a" style="width: 100.0%; height: 100.0%;"><a href="details/novel_4.html" target="details-frame">打開記憶</a></div>`)[0];
-                popup_2a46d257b4b409c386bd1803dd2a9edd.setContent(html_1f218b2a5726d4a1f4f461afed05080a);
+                var html_15 = $(`<div id="html_15" style="width: 100.0%; height: 100.0%;"><a href="details/novel_4.html" target="details-frame">打開記憶</a></div>`)[0];
+                popup_15.setContent(html_15);
             
         
 
-        marker_91171dc708f00309433535f17cfc0cb7.bindPopup(popup_2a46d257b4b409c386bd1803dd2a9edd)
+        marker_15.bindPopup(popup_15)
         ;
 
         
     
     
-            marker_91171dc708f00309433535f17cfc0cb7.bindTooltip(
+            marker_15.bindTooltip(
                 `<div>
                      1856 — 惡夢
                  </div>`,
@@ -912,45 +885,45 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         
     
-                marker_91171dc708f00309433535f17cfc0cb7.setIcon(icon_c064d8023d9d31cb646fcf1ac8a5f18c);
+                marker_15.setIcon(icon_15);
             
     
-            var marker_1d5c272475feff8fa0c84374508de61f = L.marker(
+            var marker_16 = L.marker(
                 [42.271262, -89.093659],
                 {
 }
-            ).addTo(marker_cluster_3fc8011bdb13faba2fce94b1639128ca);
+            ).addTo(marker_cluster_1);
         
     
-            var icon_5ae366edc7bc09b763ee0a14aab31873 = L.AwesomeMarkers.icon(
+            var icon_16 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "darkgreen",
   "iconColor": "white",
   "icon": "bookmark",
-  "prefix": "glyphicon",
+  "prefix": "fa",
   "extraClasses": "fa-rotate-0",
 }
             );
         
     
-        var popup_0e2d5cdb85430587a37ac836723c547e = L.popup({
+        var popup_16 = L.popup({
   "maxWidth": "100%",
 });
 
         
             
-                var html_82acc38d371945fd578b6b275bceea47 = $(`<div id="html_82acc38d371945fd578b6b275bceea47" style="width: 100.0%; height: 100.0%;"><a href="details/novel_5.html" target="details-frame">打開記憶</a></div>`)[0];
-                popup_0e2d5cdb85430587a37ac836723c547e.setContent(html_82acc38d371945fd578b6b275bceea47);
+                var html_16 = $(`<div id="html_16" style="width: 100.0%; height: 100.0%;"><a href="details/novel_5.html" target="details-frame">打開記憶</a></div>`)[0];
+                popup_16.setContent(html_16);
             
         
 
-        marker_1d5c272475feff8fa0c84374508de61f.bindPopup(popup_0e2d5cdb85430587a37ac836723c547e)
+        marker_16.bindPopup(popup_16)
         ;
 
         
     
     
-            marker_1d5c272475feff8fa0c84374508de61f.bindTooltip(
+            marker_16.bindTooltip(
                 `<div>
                      1860 — 奇蹟
                  </div>`,
@@ -960,45 +933,45 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         
     
-                marker_1d5c272475feff8fa0c84374508de61f.setIcon(icon_5ae366edc7bc09b763ee0a14aab31873);
+                marker_16.setIcon(icon_16);
             
     
-            var marker_5a0e22c9dd1aa36dea7e36d5336a6fce = L.marker(
+            var marker_17 = L.marker(
                 [42.27156, -89.092942],
                 {
 }
-            ).addTo(marker_cluster_3fc8011bdb13faba2fce94b1639128ca);
+            ).addTo(marker_cluster_1);
         
     
-            var icon_e5da7395eb602e1c13d852cb18a706d0 = L.AwesomeMarkers.icon(
+            var icon_17 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "darkgreen",
   "iconColor": "white",
   "icon": "bookmark",
-  "prefix": "glyphicon",
+  "prefix": "fa",
   "extraClasses": "fa-rotate-0",
 }
             );
         
     
-        var popup_19d33e62d5723d65b6b43bbe77d32d56 = L.popup({
+        var popup_17 = L.popup({
   "maxWidth": "100%",
 });
 
         
             
-                var html_a66a0438bd26a9dc58fb367a1679a152 = $(`<div id="html_a66a0438bd26a9dc58fb367a1679a152" style="width: 100.0%; height: 100.0%;"><a href="details/novel_6.html" target="details-frame">打開記憶</a></div>`)[0];
-                popup_19d33e62d5723d65b6b43bbe77d32d56.setContent(html_a66a0438bd26a9dc58fb367a1679a152);
+                var html_17 = $(`<div id="html_17" style="width: 100.0%; height: 100.0%;"><a href="details/novel_6.html" target="details-frame">打開記憶</a></div>`)[0];
+                popup_17.setContent(html_17);
             
         
 
-        marker_5a0e22c9dd1aa36dea7e36d5336a6fce.bindPopup(popup_19d33e62d5723d65b6b43bbe77d32d56)
+        marker_17.bindPopup(popup_17)
         ;
 
         
     
     
-            marker_5a0e22c9dd1aa36dea7e36d5336a6fce.bindTooltip(
+            marker_17.bindTooltip(
                 `<div>
                      2024/1860 — 光秒
                  </div>`,
@@ -1008,45 +981,45 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         
     
-                marker_5a0e22c9dd1aa36dea7e36d5336a6fce.setIcon(icon_e5da7395eb602e1c13d852cb18a706d0);
+                marker_17.setIcon(icon_17);
             
     
-            var marker_12dcf32a013616f77c0046bb54cd9e62 = L.marker(
+            var marker_18 = L.marker(
                 [42.2714835, -89.0922337],
                 {
 }
-            ).addTo(marker_cluster_3fc8011bdb13faba2fce94b1639128ca);
+            ).addTo(marker_cluster_1);
         
     
-            var icon_3b35aa403c2421ca5ab9e01a57dc1f38 = L.AwesomeMarkers.icon(
+            var icon_18 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "darkpurple",
   "iconColor": "white",
-  "icon": "folder-close",
-  "prefix": "glyphicon",
+  "icon": "folder",
+  "prefix": "fa",
   "extraClasses": "fa-rotate-0",
 }
             );
         
     
-        var popup_d5c2e3a68139b4c33675b1b4708a899f = L.popup({
+        var popup_18 = L.popup({
   "maxWidth": "100%",
 });
 
         
             
-                var html_f02019d1dfa2dcf4b506a9066e976706 = $(`<div id="html_f02019d1dfa2dcf4b506a9066e976706" style="width: 100.0%; height: 100.0%;"><a href="details/1866.html" target="details-frame">打開記憶</a></div>`)[0];
-                popup_d5c2e3a68139b4c33675b1b4708a899f.setContent(html_f02019d1dfa2dcf4b506a9066e976706);
+                var html_18 = $(`<div id="html_18" style="width: 100.0%; height: 100.0%;"><a href="details/1866.html" target="details-frame">打開記憶</a></div>`)[0];
+                popup_18.setContent(html_18);
             
         
 
-        marker_12dcf32a013616f77c0046bb54cd9e62.bindPopup(popup_d5c2e3a68139b4c33675b1b4708a899f)
+        marker_18.bindPopup(popup_18)
         ;
 
         
     
     
-            marker_12dcf32a013616f77c0046bb54cd9e62.bindTooltip(
+            marker_18.bindTooltip(
                 `<div>
                      1866 — 六則新聞
                  </div>`,
@@ -1056,45 +1029,45 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         
     
-                marker_12dcf32a013616f77c0046bb54cd9e62.setIcon(icon_3b35aa403c2421ca5ab9e01a57dc1f38);
+                marker_18.setIcon(icon_18);
             
     
-            var marker_1a212640a04d2bedcaf3ead96791f459 = L.marker(
+            var marker_19 = L.marker(
                 [34.04393, -118.24771],
                 {
 }
-            ).addTo(marker_cluster_3fc8011bdb13faba2fce94b1639128ca);
+            ).addTo(marker_cluster_1);
         
     
-            var icon_249a082325582031aa336c3558e8329d = L.AwesomeMarkers.icon(
+            var icon_19 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "beige",
   "iconColor": "white",
-  "icon": "trash",
-  "prefix": "glyphicon",
+  "icon": "trash-can",
+  "prefix": "fa",
   "extraClasses": "fa-rotate-0",
 }
             );
         
     
-        var popup_e38eb17b521d4480ba7a584cfa7adc57 = L.popup({
+        var popup_19 = L.popup({
   "maxWidth": "100%",
 });
 
         
             
-                var html_a1a9da28f7de5e8d342bcb158e17dfc6 = $(`<div id="html_a1a9da28f7de5e8d342bcb158e17dfc6" style="width: 100.0%; height: 100.0%;"><a href="details/2010.html" target="details-frame">打開記憶</a></div>`)[0];
-                popup_e38eb17b521d4480ba7a584cfa7adc57.setContent(html_a1a9da28f7de5e8d342bcb158e17dfc6);
+                var html_19 = $(`<div id="html_19" style="width: 100.0%; height: 100.0%;"><a href="details/2010.html" target="details-frame">打開記憶</a></div>`)[0];
+                popup_19.setContent(html_19);
             
         
 
-        marker_1a212640a04d2bedcaf3ead96791f459.bindPopup(popup_e38eb17b521d4480ba7a584cfa7adc57)
+        marker_19.bindPopup(popup_19)
         ;
 
         
     
     
-            marker_1a212640a04d2bedcaf3ead96791f459.bindTooltip(
+            marker_19.bindTooltip(
                 `<div>
                      2010 — 狩獵月
                  </div>`,
@@ -1104,45 +1077,45 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         
     
-                marker_1a212640a04d2bedcaf3ead96791f459.setIcon(icon_249a082325582031aa336c3558e8329d);
+                marker_19.setIcon(icon_19);
             
     
-            var marker_f818abfc069493e52a197e21b65df7a1 = L.marker(
+            var marker_20 = L.marker(
                 [34.051488, -118.255144],
                 {
 }
-            ).addTo(marker_cluster_3fc8011bdb13faba2fce94b1639128ca);
+            ).addTo(marker_cluster_1);
         
     
-            var icon_97e784522142d86f5829697186894090 = L.AwesomeMarkers.icon(
+            var icon_20 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "beige",
   "iconColor": "white",
-  "icon": "usd",
-  "prefix": "glyphicon",
+  "icon": "dollar-sign",
+  "prefix": "fa",
   "extraClasses": "fa-rotate-0",
 }
             );
         
     
-        var popup_4a2df8e5b7e1af6973acd02f8f56da3a = L.popup({
+        var popup_20 = L.popup({
   "maxWidth": "100%",
 });
 
         
             
-                var html_16bf0f4845d0a98149b440d7883daf2e = $(`<div id="html_16bf0f4845d0a98149b440d7883daf2e" style="width: 100.0%; height: 100.0%;"><a href="details/2011.html" target="details-frame">打開記憶</a></div>`)[0];
-                popup_4a2df8e5b7e1af6973acd02f8f56da3a.setContent(html_16bf0f4845d0a98149b440d7883daf2e);
+                var html_20 = $(`<div id="html_20" style="width: 100.0%; height: 100.0%;"><a href="details/2011.html" target="details-frame">打開記憶</a></div>`)[0];
+                popup_20.setContent(html_20);
             
         
 
-        marker_f818abfc069493e52a197e21b65df7a1.bindPopup(popup_4a2df8e5b7e1af6973acd02f8f56da3a)
+        marker_20.bindPopup(popup_20)
         ;
 
         
     
     
-            marker_f818abfc069493e52a197e21b65df7a1.bindTooltip(
+            marker_20.bindTooltip(
                 `<div>
                      2011 — 鳴門骨
                  </div>`,
@@ -1152,45 +1125,45 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         
     
-                marker_f818abfc069493e52a197e21b65df7a1.setIcon(icon_97e784522142d86f5829697186894090);
+                marker_20.setIcon(icon_20);
             
     
-            var marker_c269de375c3cf8bc05868dc14f816b29 = L.marker(
+            var marker_21 = L.marker(
                 [48.416667, -123.389889],
                 {
 }
-            ).addTo(marker_cluster_3fc8011bdb13faba2fce94b1639128ca);
+            ).addTo(marker_cluster_1);
         
     
-            var icon_9eff487375812b338827e3591b3a6ad3 = L.AwesomeMarkers.icon(
+            var icon_21 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "darkgreen",
   "iconColor": "white",
   "icon": "bookmark",
-  "prefix": "glyphicon",
+  "prefix": "fa",
   "extraClasses": "fa-rotate-0",
 }
             );
         
     
-        var popup_8fe0ebb716d24570a8bb97ba83390d83 = L.popup({
+        var popup_21 = L.popup({
   "maxWidth": "100%",
 });
 
         
             
-                var html_b4e521c95ed8583ff8234bc8aed9e96e = $(`<div id="html_b4e521c95ed8583ff8234bc8aed9e96e" style="width: 100.0%; height: 100.0%;"><a href="details/novel_10.html" target="details-frame">打開記憶</a></div>`)[0];
-                popup_8fe0ebb716d24570a8bb97ba83390d83.setContent(html_b4e521c95ed8583ff8234bc8aed9e96e);
+                var html_21 = $(`<div id="html_21" style="width: 100.0%; height: 100.0%;"><a href="details/novel_10.html" target="details-frame">打開記憶</a></div>`)[0];
+                popup_21.setContent(html_21);
             
         
 
-        marker_c269de375c3cf8bc05868dc14f816b29.bindPopup(popup_8fe0ebb716d24570a8bb97ba83390d83)
+        marker_21.bindPopup(popup_21)
         ;
 
         
     
     
-            marker_c269de375c3cf8bc05868dc14f816b29.bindTooltip(
+            marker_21.bindTooltip(
                 `<div>
                      2019 — 異客
                  </div>`,
@@ -1200,45 +1173,45 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         
     
-                marker_c269de375c3cf8bc05868dc14f816b29.setIcon(icon_9eff487375812b338827e3591b3a6ad3);
+                marker_21.setIcon(icon_21);
             
     
-            var marker_b15dead61813cacef2a74a2d92936f14 = L.marker(
+            var marker_22 = L.marker(
                 [48.4399672, -123.3603505],
                 {
 }
-            ).addTo(marker_cluster_3fc8011bdb13faba2fce94b1639128ca);
+            ).addTo(marker_cluster_1);
         
     
-            var icon_9e07760f599e8d863974ce6c22d7b474 = L.AwesomeMarkers.icon(
+            var icon_22 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "darkgreen",
   "iconColor": "white",
   "icon": "bookmark",
-  "prefix": "glyphicon",
+  "prefix": "fa",
   "extraClasses": "fa-rotate-0",
 }
             );
         
     
-        var popup_9ee7362413920586a392c2824279364c = L.popup({
+        var popup_22 = L.popup({
   "maxWidth": "100%",
 });
 
         
             
-                var html_312349e67e29d825a9fc7e4de099c35c = $(`<div id="html_312349e67e29d825a9fc7e4de099c35c" style="width: 100.0%; height: 100.0%;"><a href="details/novel_9.html" target="details-frame">打開記憶</a></div>`)[0];
-                popup_9ee7362413920586a392c2824279364c.setContent(html_312349e67e29d825a9fc7e4de099c35c);
+                var html_22 = $(`<div id="html_22" style="width: 100.0%; height: 100.0%;"><a href="details/novel_9.html" target="details-frame">打開記憶</a></div>`)[0];
+                popup_22.setContent(html_22);
             
         
 
-        marker_b15dead61813cacef2a74a2d92936f14.bindPopup(popup_9ee7362413920586a392c2824279364c)
+        marker_22.bindPopup(popup_22)
         ;
 
         
     
     
-            marker_b15dead61813cacef2a74a2d92936f14.bindTooltip(
+            marker_22.bindTooltip(
                 `<div>
                      2022 — 男生宿舍二三事
                  </div>`,
@@ -1248,45 +1221,45 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         
     
-                marker_b15dead61813cacef2a74a2d92936f14.setIcon(icon_9e07760f599e8d863974ce6c22d7b474);
+                marker_22.setIcon(icon_22);
             
     
-            var marker_a34cf198b2667fd8c5940fb779269608 = L.marker(
+            var marker_23 = L.marker(
                 [48.4215922, -123.3817973],
                 {
 }
-            ).addTo(marker_cluster_3fc8011bdb13faba2fce94b1639128ca);
+            ).addTo(marker_cluster_1);
         
     
-            var icon_50a7aba2cf01ba2cd9c95f1d6b521c36 = L.AwesomeMarkers.icon(
+            var icon_23 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "darkgreen",
   "iconColor": "white",
   "icon": "bookmark",
-  "prefix": "glyphicon",
+  "prefix": "fa",
   "extraClasses": "fa-rotate-0",
 }
             );
         
     
-        var popup_c558ad6e595625e5044d7c4f79eaa06c = L.popup({
+        var popup_23 = L.popup({
   "maxWidth": "100%",
 });
 
         
             
-                var html_cf15df1f04b9082f517ae337d80ea136 = $(`<div id="html_cf15df1f04b9082f517ae337d80ea136" style="width: 100.0%; height: 100.0%;"><a href="details/novel_7.html" target="details-frame">打開記憶</a></div>`)[0];
-                popup_c558ad6e595625e5044d7c4f79eaa06c.setContent(html_cf15df1f04b9082f517ae337d80ea136);
+                var html_23 = $(`<div id="html_23" style="width: 100.0%; height: 100.0%;"><a href="details/novel_7.html" target="details-frame">打開記憶</a></div>`)[0];
+                popup_23.setContent(html_23);
             
         
 
-        marker_a34cf198b2667fd8c5940fb779269608.bindPopup(popup_c558ad6e595625e5044d7c4f79eaa06c)
+        marker_23.bindPopup(popup_23)
         ;
 
         
     
     
-            marker_a34cf198b2667fd8c5940fb779269608.bindTooltip(
+            marker_23.bindTooltip(
                 `<div>
                      2023 — 紙娃娃
                  </div>`,
@@ -1296,45 +1269,45 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         
     
-                marker_a34cf198b2667fd8c5940fb779269608.setIcon(icon_50a7aba2cf01ba2cd9c95f1d6b521c36);
+                marker_23.setIcon(icon_23);
             
     
-            var marker_35a70e4ba93f9675b928f726d615442f = L.marker(
+            var marker_24 = L.marker(
                 [48.437436, -123.3408183],
                 {
 }
-            ).addTo(marker_cluster_3fc8011bdb13faba2fce94b1639128ca);
+            ).addTo(marker_cluster_1);
         
     
-            var icon_87ca6e821fd25b0c70f881845c592ab2 = L.AwesomeMarkers.icon(
+            var icon_24 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "darkgreen",
   "iconColor": "white",
   "icon": "bookmark",
-  "prefix": "glyphicon",
+  "prefix": "fa",
   "extraClasses": "fa-rotate-0",
 }
             );
         
     
-        var popup_6c391d22669c3194ea356783f8e35b47 = L.popup({
+        var popup_24 = L.popup({
   "maxWidth": "100%",
 });
 
         
             
-                var html_5382dddc57b419223b1cbe44c708dbb4 = $(`<div id="html_5382dddc57b419223b1cbe44c708dbb4" style="width: 100.0%; height: 100.0%;"><a href="details/novel_8.html" target="details-frame">打開記憶</a></div>`)[0];
-                popup_6c391d22669c3194ea356783f8e35b47.setContent(html_5382dddc57b419223b1cbe44c708dbb4);
+                var html_24 = $(`<div id="html_24" style="width: 100.0%; height: 100.0%;"><a href="details/novel_8.html" target="details-frame">打開記憶</a></div>`)[0];
+                popup_24.setContent(html_24);
             
         
 
-        marker_35a70e4ba93f9675b928f726d615442f.bindPopup(popup_6c391d22669c3194ea356783f8e35b47)
+        marker_24.bindPopup(popup_24)
         ;
 
         
     
     
-            marker_35a70e4ba93f9675b928f726d615442f.bindTooltip(
+            marker_24.bindTooltip(
                 `<div>
                      2023 — 前夜
                  </div>`,
@@ -1344,45 +1317,45 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         
     
-                marker_35a70e4ba93f9675b928f726d615442f.setIcon(icon_87ca6e821fd25b0c70f881845c592ab2);
+                marker_24.setIcon(icon_24);
             
     
-            var marker_0cebb4c533218db6d1135c123c2ea4da = L.marker(
+            var marker_25 = L.marker(
                 [48.4309074, -123.3675599],
                 {
 }
-            ).addTo(marker_cluster_3fc8011bdb13faba2fce94b1639128ca);
+            ).addTo(marker_cluster_1);
         
     
-            var icon_bdf44008ce4f4929e5d3f5e50c29a11f = L.AwesomeMarkers.icon(
+            var icon_25 = L.AwesomeMarkers.icon(
                 {
   "markerColor": "darkpurple",
   "iconColor": "white",
-  "icon": "folder-close",
-  "prefix": "glyphicon",
+  "icon": "folder",
+  "prefix": "fa",
   "extraClasses": "fa-rotate-0",
 }
             );
         
     
-        var popup_c994611239f39ce4d0431b170a36cae0 = L.popup({
+        var popup_25 = L.popup({
   "maxWidth": "100%",
 });
 
         
             
-                var html_6309742fc49686622d3327b076f0a1c0 = $(`<div id="html_6309742fc49686622d3327b076f0a1c0" style="width: 100.0%; height: 100.0%;"><a href="details/2024.html" target="details-frame">打開記憶</a></div>`)[0];
-                popup_c994611239f39ce4d0431b170a36cae0.setContent(html_6309742fc49686622d3327b076f0a1c0);
+                var html_25 = $(`<div id="html_25" style="width: 100.0%; height: 100.0%;"><a href="details/2024.html" target="details-frame">打開記憶</a></div>`)[0];
+                popup_25.setContent(html_25);
             
         
 
-        marker_0cebb4c533218db6d1135c123c2ea4da.bindPopup(popup_c994611239f39ce4d0431b170a36cae0)
+        marker_25.bindPopup(popup_25)
         ;
 
         
     
     
-            marker_0cebb4c533218db6d1135c123c2ea4da.bindTooltip(
+            marker_25.bindTooltip(
                 `<div>
                      2024 — 盧西塔尼亞皇冠聯營
                  </div>`,
@@ -1392,10 +1365,29 @@ document.addEventListener("DOMContentLoaded", () => {
             );
         
     
-                marker_0cebb4c533218db6d1135c123c2ea4da.setIcon(icon_bdf44008ce4f4929e5d3f5e50c29a11f);
+                marker_25.setIcon(icon_25);
             
     
-            marker_cluster_3fc8011bdb13faba2fce94b1639128ca.addTo(map_498841fa3f5e053d280f381021fa9220);
+            marker_cluster_1.addTo(map_1);
         
+</script>
+<script id="custom-map-script">
+// app.py 產生地圖時，會把 map_1 換成 Folium 實際使用的變數名稱（m.get_name()）。
+// 這個檔案本身不會被瀏覽器直接載入，內容會被內嵌進 docs/map.html。
+(function () {
+  "use strict";
+
+  var mapName = "map_1";
+
+  window.addEventListener("message", function (event) {
+    if (!event.data || event.data.type !== "flyTo") return;
+
+    // 直接指定名稱，不再掃描 window 猜哪個物件是地圖
+    var map = window[mapName];
+    if (!map || typeof map.flyTo !== "function") return;
+
+    map.flyTo([event.data.lat, event.data.lng], event.data.zoom);
+  });
+})();
 </script>
 </html>

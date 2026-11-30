@@ -16,7 +16,7 @@
     "year": "1660",
     "summary": "他的人生停在……",
     "color": "beige",
-    "icon": "tint",
+    "icon": "droplet",
     "title": "1660 - 死於黑暗眷族、第一任照顧者"
   },
   {
@@ -46,7 +46,7 @@
     "year": "1725",
     "summary": "他一直待在閣樓看著窗外",
     "color": "beige",
-    "icon": "eye-open",
+    "icon": "eye",
     "title": "1725 - 第二任照顧者死亡、第三任接手"
   },
   {
@@ -56,7 +56,7 @@
     "year": "1728",
     "summary": "那個英國人接手了他",
     "color": "beige",
-    "icon": "adjust",
+    "icon": "circle-half-stroke",
     "title": "1728 - 跟第三任照顧者在里斯本"
   },
   {
@@ -76,7 +76,7 @@
     "year": "1770",
     "summary": "為醫學做出貢獻？",
     "color": "beige",
-    "icon": "cog",
+    "icon": "gear",
     "title": "1770 - 跟第四任照顧者離開英國前"
   },
   {
@@ -86,7 +86,7 @@
     "year": "1770",
     "summary": "被支解帶往大洋彼岸",
     "color": "beige",
-    "icon": "cog",
+    "icon": "gear",
     "title": "1770 - 跟第四任照顧者前往美國"
   },
   {
@@ -96,7 +96,7 @@
     "year": "1780",
     "summary": "這份餽贈他想延續下去",
     "color": "beige",
-    "icon": "plus-sign",
+    "icon": "plus",
     "title": "1780 - 跟第四任照顧者移居內陸"
   },
   {
@@ -106,7 +106,7 @@
     "year": "1810",
     "summary": "這段時間如同夢境",
     "color": "beige",
-    "icon": "grain",
+    "icon": "seedling",
     "title": "1810 - 跟第五任照顧者的生活前期"
   },
   {
@@ -176,7 +176,7 @@
     "year": "1866",
     "summary": "六則新聞",
     "color": "darkpurple",
-    "icon": "folder-close",
+    "icon": "folder",
     "title": "1866 - 洛克福德的六則新聞"
   },
   {
@@ -186,7 +186,7 @@
     "year": "2010",
     "summary": "狩獵月",
     "color": "beige",
-    "icon": "trash",
+    "icon": "trash-can",
     "title": "2010 - 狩獵月"
   },
   {
@@ -196,7 +196,7 @@
     "year": "2011",
     "summary": "鳴門骨",
     "color": "beige",
-    "icon": "usd",
+    "icon": "dollar-sign",
     "title": "2011 - 鳴門骨"
   },
   {
@@ -246,7 +246,7 @@
     "year": "2024",
     "summary": "盧西塔尼亞皇冠聯營",
     "color": "darkpurple",
-    "icon": "folder-close",
+    "icon": "folder",
     "title": "2024 - 盧西塔尼亞皇冠聯營公司"
   }
 ]

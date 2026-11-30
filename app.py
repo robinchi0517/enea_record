@@ -103,18 +103,52 @@ def validate_markers(markers: list[dict[str, Any]]) -> tuple[list[str], list[str
     return errors, warnings
 
 
-def inject_custom_map_assets(html_path: Path, css_path: Path, js_path: Path) -> None:
+def inject_custom_map_assets(
+    html_path: Path, css_path: Path, js_path: Path, map_name: str
+) -> None:
     html = html_path.read_text(encoding="utf-8")
     css = css_path.read_text(encoding="utf-8").strip()
-    js = js_path.read_text(encoding="utf-8").strip()
+    js = js_path.read_text(encoding="utf-8").strip().replace("__MAP_NAME__", map_name)
 
     if "custom-map-styles" not in html:
         html = html.replace("</head>", f'<style id="custom-map-styles">\n{css}\n</style>\n</head>')
 
+    # 放在地圖初始化 script 之後，執行時地圖物件已存在
     if "custom-map-script" not in html:
-        html = html.replace("</body>", f'<script id="custom-map-script">\n{js}\n</script>\n</body>')
+        html = html.replace("</html>", f'<script id="custom-map-script">\n{js}\n</script>\n</html>')
 
     html_path.write_text(html, encoding="utf-8")
+
+
+UNUSED_ASSETS = (
+    re.compile(r"\s*<script[^>]*bootstrap@[^>]*>\s*</script>"),
+    re.compile(r"\s*<link[^>]*(?:bootstrap@|netdna\.bootstrapcdn\.com)[^>]*>"),
+)
+
+RANDOM_ID = re.compile(r"\b([a-z][a-z0-9_]*)_([0-9a-f]{32})\b")
+
+
+def strip_unused_assets(html: str) -> str:
+    """移除 Folium 預設載入、但這個地圖用不到的 Bootstrap 資源。"""
+    for pattern in UNUSED_ASSETS:
+        html = pattern.sub("", html)
+    return html
+
+
+def stabilize_ids(html: str) -> str:
+    """把 Folium 每次產生的隨機 id 換成固定編號，讓 git diff 只反映真正的改動。"""
+    counters: dict[str, int] = {}
+    mapping: dict[str, str] = {}
+
+    def replace(match: re.Match[str]) -> str:
+        key = match.group(0)
+        if key not in mapping:
+            prefix = match.group(1)
+            counters[prefix] = counters.get(prefix, 0) + 1
+            mapping[key] = f"{prefix}_{counters[prefix]}"
+        return mapping[key]
+
+    return RANDOM_ID.sub(replace, html)
 
 
 def generate_map(markers: list[dict[str, Any]] | None = None) -> Path:
@@ -147,13 +181,17 @@ def generate_map(markers: list[dict[str, Any]] | None = None) -> Path:
             icon=folium.Icon(
                 color=marker.get("color", "beige"),
                 icon=marker.get("icon", "leaf"),
+                prefix="fa",  # 只用頁面已載入的 FontAwesome，不載 Bootstrap glyphicons
             ),
         ).add_to(cluster)
 
     cluster.add_to(m)
 
     m.save(str(OUTPUT_PATH))
-    inject_custom_map_assets(OUTPUT_PATH, MAP_CSS_PATH, MAP_JS_PATH)
+    inject_custom_map_assets(OUTPUT_PATH, MAP_CSS_PATH, MAP_JS_PATH, m.get_name())
+
+    html = strip_unused_assets(OUTPUT_PATH.read_text(encoding="utf-8"))
+    OUTPUT_PATH.write_text(stabilize_ids(html), encoding="utf-8")
     return OUTPUT_PATH
 
 
