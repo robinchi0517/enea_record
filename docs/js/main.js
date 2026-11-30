@@ -7,6 +7,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const randomSongButton = document.getElementById('random-song');
   const currentSongLabel = document.getElementById('current-song');
 
+  // 與 app.py 的 detail_page() 同一條規則：詳情頁網址一律由 id 推導
+  const detailPage = (id) => `details/${id}.html`;
+
   let isOpen = false;
   let isMusicPlaying = false;
   let player = null;
@@ -168,14 +171,14 @@ document.addEventListener('DOMContentLoaded', () => {
   fetch('markers.json')
     .then((res) => res.json())
     .then((markers) => {
-      markers.forEach((marker) => {
+      markers.filter((marker) => marker && marker.id).forEach((marker) => {
         const item = document.createElement('div');
         item.textContent = marker.title;
         item.classList.add('menu-item');
         item.style.cursor = 'pointer';
         item.style.padding = '5px';
         item.addEventListener('click', () => {
-          detailsFrame.src = marker.page;
+          detailsFrame.src = detailPage(marker.id);
 
           if (mapFrame && mapFrame.contentWindow) {
             mapFrame.contentWindow.postMessage({

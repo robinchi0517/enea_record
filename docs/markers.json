@@ -7,8 +7,7 @@
     "summary": "出生",
     "color": "beige",
     "icon": "leaf",
-    "title": "1644 - 出生於威尼斯",
-    "page": "details/1644.html"
+    "title": "1644 - 出生於威尼斯"
   },
   {
     "id": "1660",
@@ -18,8 +17,7 @@
     "summary": "他的人生停在……",
     "color": "beige",
     "icon": "tint",
-    "title": "1660 - 死於黑暗眷族、第一任照顧者",
-    "page": "details/1660.html"
+    "title": "1660 - 死於黑暗眷族、第一任照顧者"
   },
   {
     "id": "1683",
@@ -29,8 +27,7 @@
     "summary": "在焰火中化成一團焦黑",
     "color": "beige",
     "icon": "fire",
-    "title": "1683 - 第一任照顧者死亡、第二任接手",
-    "page": "details/1683.html"
+    "title": "1683 - 第一任照顧者死亡、第二任接手"
   },
   {
     "id": "1694",
@@ -40,8 +37,7 @@
     "summary": "不如沉到海底",
     "color": "darkgreen",
     "icon": "hourglass",
-    "title": "1694 - 熱拿亞",
-    "page": "details/1694.html"
+    "title": "1694 - 熱拿亞"
   },
   {
     "id": "1725",
@@ -51,8 +47,7 @@
     "summary": "他一直待在閣樓看著窗外",
     "color": "beige",
     "icon": "eye-open",
-    "title": "1725 - 第二任照顧者死亡、第三任接手",
-    "page": "details/1725.html"
+    "title": "1725 - 第二任照顧者死亡、第三任接手"
   },
   {
     "id": "1728",
@@ -62,8 +57,7 @@
     "summary": "那個英國人接手了他",
     "color": "beige",
     "icon": "adjust",
-    "title": "1728 - 跟第三任照顧者在里斯本",
-    "page": "details/1728.html"
+    "title": "1728 - 跟第三任照顧者在里斯本"
   },
   {
     "id": "1763",
@@ -73,8 +67,7 @@
     "summary": "應當明白無法獲得救贖",
     "color": "beige",
     "icon": "italic",
-    "title": "1763 - 跟第三任照顧者在英國",
-    "page": "details/1763.html"
+    "title": "1763 - 跟第三任照顧者在英國"
   },
   {
     "id": "1770_1",
@@ -84,8 +77,7 @@
     "summary": "為醫學做出貢獻？",
     "color": "beige",
     "icon": "cog",
-    "title": "1770 - 跟第四任照顧者離開英國前",
-    "page": "details/1770_1.html"
+    "title": "1770 - 跟第四任照顧者離開英國前"
   },
   {
     "id": "1770_2",
@@ -95,8 +87,7 @@
     "summary": "被支解帶往大洋彼岸",
     "color": "beige",
     "icon": "cog",
-    "title": "1770 - 跟第四任照顧者前往美國",
-    "page": "details/1770_2.html"
+    "title": "1770 - 跟第四任照顧者前往美國"
   },
   {
     "id": "1780",
@@ -106,8 +97,7 @@
     "summary": "這份餽贈他想延續下去",
     "color": "beige",
     "icon": "plus-sign",
-    "title": "1780 - 跟第四任照顧者移居內陸",
-    "page": "details/1780.html"
+    "title": "1780 - 跟第四任照顧者移居內陸"
   },
   {
     "id": "1810",
@@ -117,8 +107,7 @@
     "summary": "這段時間如同夢境",
     "color": "beige",
     "icon": "grain",
-    "title": "1810 - 跟第五任照顧者的生活前期",
-    "page": "details/1810.html"
+    "title": "1810 - 跟第五任照顧者的生活前期"
   },
   {
     "id": "novel_1",
@@ -128,8 +117,7 @@
     "summary": "C大調",
     "color": "darkgreen",
     "icon": "bookmark",
-    "title": "1820 - C大調",
-    "page": "details/novel_1.html"
+    "title": "1820 - C大調"
   },
   {
     "id": "novel_2",
@@ -139,8 +127,7 @@
     "summary": "餘燼",
     "color": "darkgreen",
     "icon": "bookmark",
-    "title": "1851 - 餘燼",
-    "page": "details/novel_2.html"
+    "title": "1851 - 餘燼"
   },
   {
     "id": "novel_3",
@@ -150,8 +137,7 @@
     "summary": "詞彙",
     "color": "darkgreen",
     "icon": "bookmark",
-    "title": "1852 - 詞彙",
-    "page": "details/novel_3.html"
+    "title": "1852 - 詞彙"
   },
   {
     "id": "novel_4",
@@ -161,8 +147,7 @@
     "summary": "惡夢",
     "color": "darkgreen",
     "icon": "bookmark",
-    "title": "1856 - 惡夢",
-    "page": "details/novel_4.html"
+    "title": "1856 - 惡夢"
   },
   {
     "id": "novel_5",
@@ -172,8 +157,7 @@
     "summary": "奇蹟",
     "color": "darkgreen",
     "icon": "bookmark",
-    "title": "1860 - 奇蹟",
-    "page": "details/novel_5.html"
+    "title": "1860 - 奇蹟"
   },
   {
     "id": "novel_6",
@@ -183,8 +167,7 @@
     "summary": "光秒",
     "color": "darkgreen",
     "icon": "bookmark",
-    "title": "2024/1860 - 光秒",
-    "page": "details/novel_6.html"
+    "title": "2024/1860 - 光秒"
   },
   {
     "id": "1866",
@@ -194,8 +177,7 @@
     "summary": "六則新聞",
     "color": "darkpurple",
     "icon": "folder-close",
-    "title": "1866 - 洛克福德的六則新聞",
-    "page": "details/1866.html"
+    "title": "1866 - 洛克福德的六則新聞"
   },
   {
     "id": "2010",
@@ -205,8 +187,7 @@
     "summary": "狩獵月",
     "color": "beige",
     "icon": "trash",
-    "title": "2010 - 狩獵月",
-    "page": "details/2010.html"
+    "title": "2010 - 狩獵月"
   },
   {
     "id": "2011",
@@ -216,8 +197,7 @@
     "summary": "鳴門骨",
     "color": "beige",
     "icon": "usd",
-    "title": "2011 - 鳴門骨",
-    "page": "details/2011.html"
+    "title": "2011 - 鳴門骨"
   },
   {
     "id": "novel_10",
@@ -227,8 +207,7 @@
     "summary": "異客",
     "color": "darkgreen",
     "icon": "bookmark",
-    "title": "2019 - 異客",
-    "page": "details/novel_10.html"
+    "title": "2019 - 異客"
   },
   {
     "id": "novel_9",
@@ -238,8 +217,7 @@
     "summary": "男生宿舍二三事",
     "color": "darkgreen",
     "icon": "bookmark",
-    "title": "2022 - 男生宿舍二三事",
-    "page": "details/novel_9.html"
+    "title": "2022 - 男生宿舍二三事"
   },
   {
     "id": "novel_7",
@@ -249,8 +227,7 @@
     "summary": "紙娃娃",
     "color": "darkgreen",
     "icon": "bookmark",
-    "title": "2023 - 紙娃娃",
-    "page": "details/novel_7.html"
+    "title": "2023 - 紙娃娃"
   },
   {
     "id": "novel_8",
@@ -260,8 +237,7 @@
     "summary": "前夜",
     "color": "darkgreen",
     "icon": "bookmark",
-    "title": "2023 - 前夜",
-    "page": "details/novel_8.html"
+    "title": "2023 - 前夜"
   },
   {
     "id": "2024",
@@ -271,7 +247,6 @@
     "summary": "盧西塔尼亞皇冠聯營",
     "color": "darkpurple",
     "icon": "folder-close",
-    "title": "2024 - 盧西塔尼亞皇冠聯營公司",
-    "page": "details/2024.html"
+    "title": "2024 - 盧西塔尼亞皇冠聯營公司"
   }
 ]
