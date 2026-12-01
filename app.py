@@ -177,8 +177,7 @@ def generate_map(markers: list[dict[str, Any]] | None = None) -> Path:
     for marker in markers:
         folium.Marker(
             location=marker["coords"],
-            tooltip=f'{marker["year"]} — {marker["summary"]}',
-            # 彈窗只是一張小卡：真正開頁面由 map.js 監聽 popupopen 後通知母頁面
+            # 不設 tooltip：滑鼠移過去不再跳出標籤，只有點擊時的彈窗小卡
             popup=(
                 f'<div class="enea-popup" data-id="{html.escape(marker["id"])}">'
                 f'<span class="enea-popup-year">{html.escape(marker["year"])}</span>'

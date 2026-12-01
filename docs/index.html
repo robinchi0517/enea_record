@@ -76,15 +76,19 @@ html, body {
 .song-select {
   max-width: 200px;
   min-width: 120px;
-  padding: 6px 8px;
+  padding: 6px 2px;
   font-family: inherit;
   font-size: 14px;
   color: #3a2f2a;
-  background-color: #fdfdf9;
-  border: 1px solid #bfa78a;
-  border-radius: 6px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
   cursor: pointer;
   text-overflow: ellipsis;
+}
+
+.song-select:hover {
+  color: #6c1e1e;
 }
 
 .song-select:focus-visible {
@@ -120,45 +124,62 @@ html, body {
 
 .menu {
   display: none;
-  background: #fdfdf9;
-  border-bottom: 1px solid #bfa78a;
+  background: #3a2f2a;
+  color: #f3ede1;
+  border-bottom: 1px solid #6e1a1a;
   overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(243, 237, 225, 0.35) transparent;
+}
+
+.menu::-webkit-scrollbar {
+  width: 8px;
+}
+
+.menu::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.menu::-webkit-scrollbar-thumb {
+  background: rgba(243, 237, 225, 0.35);
+  border-radius: 4px;
 }
 
 .menu.open {
   display: block;
-  max-height: 200px;
+  /* 目錄最高佔右側區域的一半 */
+  max-height: 50%;
 }
 
 .menu-item {
   display: block;
-  padding: 8px 12px;
+  padding: 9px 12px;
   font-size: 14px;
-  color: #3a2f2a;
+  color: #f3ede1;
   text-decoration: none;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid rgba(243, 237, 225, 0.12);
 }
 
 .menu-item:hover {
-  background: #f3ede1;
+  background: #6e1a1a;
 }
 
 .menu-item:focus-visible {
-  outline: 2px solid #892f2f;
+  outline: 2px solid #d8cdbd;
   outline-offset: -2px;
 }
 
 .menu-item[aria-current="true"] {
-  color: #892f2f;
+  color: #f3ede1;
   font-weight: bold;
-  background: #f7f5f0;
+  background: #892f2f;
 }
 
 .menu-status {
   margin: 0;
   padding: 10px 12px;
   font-size: 13px;
-  color: #6c1e1e;
+  color: #f3ede1;
 }
 
 .menu-status[hidden] {
@@ -259,7 +280,6 @@ iframe#details {
   }
 
   .menu.open {
-    max-height: 200px;
     overflow-y: auto;
   }
 }

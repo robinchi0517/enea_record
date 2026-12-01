@@ -8,6 +8,33 @@ body {
   line-height: 1.6;
 }
 
+/* 卷軸：軌道透明，底色就跟頁面一致 */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: #d8cdbd transparent;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d8cdbd;
+  border: 2px solid transparent;
+  border-radius: 5px;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #bfa78a;
+  background-clip: padding-box;
+}
+
 h1 {
   font-size: 1.6em;
   color: #3a2f2a;
