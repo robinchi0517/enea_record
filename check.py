@@ -167,8 +167,11 @@ def check_map(markers: list[dict]) -> None:
     text = MAP_PATH.read_text(encoding="utf-8")
 
     for marker in markers:
-        if f'href="details/{marker["id"]}.html"' not in text:
-            error(f"docs/map.html 沒有節點 {marker['id']} 的彈窗連結")
+        if f'data-id="{marker["id"]}"' not in text:
+            error(f"docs/map.html 沒有節點 {marker['id']} 的彈窗資料")
+
+    if "popupopen" not in text:
+        error("docs/map.html 缺少 popupopen 處理（點節點不會開文章）")
 
     if RANDOM_ID.search(text):
         error("docs/map.html 仍有隨機產生的 id，請重新建置")

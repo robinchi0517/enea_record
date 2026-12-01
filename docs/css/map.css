@@ -60,3 +60,22 @@
     right: 0;
     left: 0;
 }
+
+/* 節點彈窗：只是一張簡短的年份／摘要卡，點擊節點時右側就會開文章 */
+.enea-popup {
+    min-width: 120px;
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #3a2f2a;
+}
+
+.enea-popup-year {
+    display: block;
+    color: #6c1e1e;
+    font-weight: bold;
+}
+
+.enea-popup-summary {
+    display: block;
+}

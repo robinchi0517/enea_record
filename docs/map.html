@@ -113,6 +113,25 @@
     right: 0;
     left: 0;
 }
+
+/* 節點彈窗：只是一張簡短的年份／摘要卡，點擊節點時右側就會開文章 */
+.enea-popup {
+    min-width: 120px;
+    font-family: "Georgia", "Times New Roman", serif;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #3a2f2a;
+}
+
+.enea-popup-year {
+    display: block;
+    color: #6c1e1e;
+    font-weight: bold;
+}
+
+.enea-popup-summary {
+    display: block;
+}
 </style>
 </head>
 <body>
@@ -192,7 +211,7 @@
 
         
             
-                var html_1 = $(`<div id="html_1" style="width: 100.0%; height: 100.0%;"><a href="details/1644.html" target="details-frame">打開記憶</a></div>`)[0];
+                var html_1 = $(`<div id="html_1" style="width: 100.0%; height: 100.0%;"><div class="enea-popup" data-id="1644"><span class="enea-popup-year">1644</span><span class="enea-popup-summary">出生</span></div></div>`)[0];
                 popup_1.setContent(html_1);
             
         
@@ -240,7 +259,7 @@
 
         
             
-                var html_2 = $(`<div id="html_2" style="width: 100.0%; height: 100.0%;"><a href="details/1660.html" target="details-frame">打開記憶</a></div>`)[0];
+                var html_2 = $(`<div id="html_2" style="width: 100.0%; height: 100.0%;"><div class="enea-popup" data-id="1660"><span class="enea-popup-year">1660</span><span class="enea-popup-summary">他的人生停在……</span></div></div>`)[0];
                 popup_2.setContent(html_2);
             
         
@@ -288,7 +307,7 @@
 
         
             
-                var html_3 = $(`<div id="html_3" style="width: 100.0%; height: 100.0%;"><a href="details/1683.html" target="details-frame">打開記憶</a></div>`)[0];
+                var html_3 = $(`<div id="html_3" style="width: 100.0%; height: 100.0%;"><div class="enea-popup" data-id="1683"><span class="enea-popup-year">1683</span><span class="enea-popup-summary">在焰火中化成一團焦黑</span></div></div>`)[0];
                 popup_3.setContent(html_3);
             
         
@@ -336,7 +355,7 @@
 
         
             
-                var html_4 = $(`<div id="html_4" style="width: 100.0%; height: 100.0%;"><a href="details/1694.html" target="details-frame">打開記憶</a></div>`)[0];
+                var html_4 = $(`<div id="html_4" style="width: 100.0%; height: 100.0%;"><div class="enea-popup" data-id="1694"><span class="enea-popup-year">1694</span><span class="enea-popup-summary">不如沉到海底</span></div></div>`)[0];
                 popup_4.setContent(html_4);
             
         
@@ -384,7 +403,7 @@
 
         
             
-                var html_5 = $(`<div id="html_5" style="width: 100.0%; height: 100.0%;"><a href="details/1725.html" target="details-frame">打開記憶</a></div>`)[0];
+                var html_5 = $(`<div id="html_5" style="width: 100.0%; height: 100.0%;"><div class="enea-popup" data-id="1725"><span class="enea-popup-year">1725</span><span class="enea-popup-summary">他一直待在閣樓看著窗外</span></div></div>`)[0];
                 popup_5.setContent(html_5);
             
         
@@ -432,7 +451,7 @@
 
         
             
-                var html_6 = $(`<div id="html_6" style="width: 100.0%; height: 100.0%;"><a href="details/1728.html" target="details-frame">打開記憶</a></div>`)[0];
+                var html_6 = $(`<div id="html_6" style="width: 100.0%; height: 100.0%;"><div class="enea-popup" data-id="1728"><span class="enea-popup-year">1728</span><span class="enea-popup-summary">那個英國人接手了他</span></div></div>`)[0];
                 popup_6.setContent(html_6);
             
         
@@ -480,7 +499,7 @@
 
         
             
-                var html_7 = $(`<div id="html_7" style="width: 100.0%; height: 100.0%;"><a href="details/1763.html" target="details-frame">打開記憶</a></div>`)[0];
+                var html_7 = $(`<div id="html_7" style="width: 100.0%; height: 100.0%;"><div class="enea-popup" data-id="1763"><span class="enea-popup-year">1763</span><span class="enea-popup-summary">應當明白無法獲得救贖</span></div></div>`)[0];
                 popup_7.setContent(html_7);
             
         
@@ -528,7 +547,7 @@
 
         
             
-                var html_8 = $(`<div id="html_8" style="width: 100.0%; height: 100.0%;"><a href="details/1770_1.html" target="details-frame">打開記憶</a></div>`)[0];
+                var html_8 = $(`<div id="html_8" style="width: 100.0%; height: 100.0%;"><div class="enea-popup" data-id="1770_1"><span class="enea-popup-year">1770</span><span class="enea-popup-summary">為醫學做出貢獻？</span></div></div>`)[0];
                 popup_8.setContent(html_8);
             
         
@@ -576,7 +595,7 @@
 
         
             
-                var html_9 = $(`<div id="html_9" style="width: 100.0%; height: 100.0%;"><a href="details/1770_2.html" target="details-frame">打開記憶</a></div>`)[0];
+                var html_9 = $(`<div id="html_9" style="width: 100.0%; height: 100.0%;"><div class="enea-popup" data-id="1770_2"><span class="enea-popup-year">1770</span><span class="enea-popup-summary">被支解帶往大洋彼岸</span></div></div>`)[0];
                 popup_9.setContent(html_9);
             
         
@@ -624,7 +643,7 @@
 
         
             
-                var html_10 = $(`<div id="html_10" style="width: 100.0%; height: 100.0%;"><a href="details/1780.html" target="details-frame">打開記憶</a></div>`)[0];
+                var html_10 = $(`<div id="html_10" style="width: 100.0%; height: 100.0%;"><div class="enea-popup" data-id="1780"><span class="enea-popup-year">1780</span><span class="enea-popup-summary">這份餽贈他想延續下去</span></div></div>`)[0];
                 popup_10.setContent(html_10);
             
         
@@ -672,7 +691,7 @@
 
         
             
-                var html_11 = $(`<div id="html_11" style="width: 100.0%; height: 100.0%;"><a href="details/1810.html" target="details-frame">打開記憶</a></div>`)[0];
+                var html_11 = $(`<div id="html_11" style="width: 100.0%; height: 100.0%;"><div class="enea-popup" data-id="1810"><span class="enea-popup-year">1810</span><span class="enea-popup-summary">這段時間如同夢境</span></div></div>`)[0];
                 popup_11.setContent(html_11);
             
         
@@ -720,7 +739,7 @@
 
         
             
-                var html_12 = $(`<div id="html_12" style="width: 100.0%; height: 100.0%;"><a href="details/novel_1.html" target="details-frame">打開記憶</a></div>`)[0];
+                var html_12 = $(`<div id="html_12" style="width: 100.0%; height: 100.0%;"><div class="enea-popup" data-id="novel_1"><span class="enea-popup-year">1820</span><span class="enea-popup-summary">C大調</span></div></div>`)[0];
                 popup_12.setContent(html_12);
             
         
@@ -768,7 +787,7 @@
 
         
             
-                var html_13 = $(`<div id="html_13" style="width: 100.0%; height: 100.0%;"><a href="details/novel_2.html" target="details-frame">打開記憶</a></div>`)[0];
+                var html_13 = $(`<div id="html_13" style="width: 100.0%; height: 100.0%;"><div class="enea-popup" data-id="novel_2"><span class="enea-popup-year">1851</span><span class="enea-popup-summary">餘燼</span></div></div>`)[0];
                 popup_13.setContent(html_13);
             
         
@@ -816,7 +835,7 @@
 
         
             
-                var html_14 = $(`<div id="html_14" style="width: 100.0%; height: 100.0%;"><a href="details/novel_3.html" target="details-frame">打開記憶</a></div>`)[0];
+                var html_14 = $(`<div id="html_14" style="width: 100.0%; height: 100.0%;"><div class="enea-popup" data-id="novel_3"><span class="enea-popup-year">1852</span><span class="enea-popup-summary">詞彙</span></div></div>`)[0];
                 popup_14.setContent(html_14);
             
         
@@ -864,7 +883,7 @@
 
         
             
-                var html_15 = $(`<div id="html_15" style="width: 100.0%; height: 100.0%;"><a href="details/novel_4.html" target="details-frame">打開記憶</a></div>`)[0];
+                var html_15 = $(`<div id="html_15" style="width: 100.0%; height: 100.0%;"><div class="enea-popup" data-id="novel_4"><span class="enea-popup-year">1856</span><span class="enea-popup-summary">惡夢</span></div></div>`)[0];
                 popup_15.setContent(html_15);
             
         
@@ -912,7 +931,7 @@
 
         
             
-                var html_16 = $(`<div id="html_16" style="width: 100.0%; height: 100.0%;"><a href="details/novel_5.html" target="details-frame">打開記憶</a></div>`)[0];
+                var html_16 = $(`<div id="html_16" style="width: 100.0%; height: 100.0%;"><div class="enea-popup" data-id="novel_5"><span class="enea-popup-year">1860</span><span class="enea-popup-summary">奇蹟</span></div></div>`)[0];
                 popup_16.setContent(html_16);
             
         
@@ -960,7 +979,7 @@
 
         
             
-                var html_17 = $(`<div id="html_17" style="width: 100.0%; height: 100.0%;"><a href="details/novel_6.html" target="details-frame">打開記憶</a></div>`)[0];
+                var html_17 = $(`<div id="html_17" style="width: 100.0%; height: 100.0%;"><div class="enea-popup" data-id="novel_6"><span class="enea-popup-year">2024/1860</span><span class="enea-popup-summary">光秒</span></div></div>`)[0];
                 popup_17.setContent(html_17);
             
         
@@ -1008,7 +1027,7 @@
 
         
             
-                var html_18 = $(`<div id="html_18" style="width: 100.0%; height: 100.0%;"><a href="details/1866.html" target="details-frame">打開記憶</a></div>`)[0];
+                var html_18 = $(`<div id="html_18" style="width: 100.0%; height: 100.0%;"><div class="enea-popup" data-id="1866"><span class="enea-popup-year">1866</span><span class="enea-popup-summary">六則新聞</span></div></div>`)[0];
                 popup_18.setContent(html_18);
             
         
@@ -1056,7 +1075,7 @@
 
         
             
-                var html_19 = $(`<div id="html_19" style="width: 100.0%; height: 100.0%;"><a href="details/2010.html" target="details-frame">打開記憶</a></div>`)[0];
+                var html_19 = $(`<div id="html_19" style="width: 100.0%; height: 100.0%;"><div class="enea-popup" data-id="2010"><span class="enea-popup-year">2010</span><span class="enea-popup-summary">狩獵月</span></div></div>`)[0];
                 popup_19.setContent(html_19);
             
         
@@ -1104,7 +1123,7 @@
 
         
             
-                var html_20 = $(`<div id="html_20" style="width: 100.0%; height: 100.0%;"><a href="details/2011.html" target="details-frame">打開記憶</a></div>`)[0];
+                var html_20 = $(`<div id="html_20" style="width: 100.0%; height: 100.0%;"><div class="enea-popup" data-id="2011"><span class="enea-popup-year">2011</span><span class="enea-popup-summary">鳴門骨</span></div></div>`)[0];
                 popup_20.setContent(html_20);
             
         
@@ -1152,7 +1171,7 @@
 
         
             
-                var html_21 = $(`<div id="html_21" style="width: 100.0%; height: 100.0%;"><a href="details/novel_10.html" target="details-frame">打開記憶</a></div>`)[0];
+                var html_21 = $(`<div id="html_21" style="width: 100.0%; height: 100.0%;"><div class="enea-popup" data-id="novel_10"><span class="enea-popup-year">2019</span><span class="enea-popup-summary">異客</span></div></div>`)[0];
                 popup_21.setContent(html_21);
             
         
@@ -1200,7 +1219,7 @@
 
         
             
-                var html_22 = $(`<div id="html_22" style="width: 100.0%; height: 100.0%;"><a href="details/novel_9.html" target="details-frame">打開記憶</a></div>`)[0];
+                var html_22 = $(`<div id="html_22" style="width: 100.0%; height: 100.0%;"><div class="enea-popup" data-id="novel_9"><span class="enea-popup-year">2022</span><span class="enea-popup-summary">男生宿舍二三事</span></div></div>`)[0];
                 popup_22.setContent(html_22);
             
         
@@ -1248,7 +1267,7 @@
 
         
             
-                var html_23 = $(`<div id="html_23" style="width: 100.0%; height: 100.0%;"><a href="details/novel_7.html" target="details-frame">打開記憶</a></div>`)[0];
+                var html_23 = $(`<div id="html_23" style="width: 100.0%; height: 100.0%;"><div class="enea-popup" data-id="novel_7"><span class="enea-popup-year">2023</span><span class="enea-popup-summary">紙娃娃</span></div></div>`)[0];
                 popup_23.setContent(html_23);
             
         
@@ -1296,7 +1315,7 @@
 
         
             
-                var html_24 = $(`<div id="html_24" style="width: 100.0%; height: 100.0%;"><a href="details/novel_8.html" target="details-frame">打開記憶</a></div>`)[0];
+                var html_24 = $(`<div id="html_24" style="width: 100.0%; height: 100.0%;"><div class="enea-popup" data-id="novel_8"><span class="enea-popup-year">2023</span><span class="enea-popup-summary">前夜</span></div></div>`)[0];
                 popup_24.setContent(html_24);
             
         
@@ -1344,7 +1363,7 @@
 
         
             
-                var html_25 = $(`<div id="html_25" style="width: 100.0%; height: 100.0%;"><a href="details/2024.html" target="details-frame">打開記憶</a></div>`)[0];
+                var html_25 = $(`<div id="html_25" style="width: 100.0%; height: 100.0%;"><div class="enea-popup" data-id="2024"><span class="enea-popup-year">2024</span><span class="enea-popup-summary">盧西塔尼亞皇冠聯營</span></div></div>`)[0];
                 popup_25.setContent(html_25);
             
         
@@ -1378,17 +1397,41 @@
   "use strict";
 
   var mapName = "map_1";
+  var map = window[mapName];
 
   window.addEventListener("message", function (event) {
     // 只接受同源頁面送來的指令
     if (event.origin !== window.location.origin) return;
     if (!event.data || event.data.type !== "flyTo") return;
-
-    // 直接指定名稱，不再掃描 window 猜哪個物件是地圖
-    var map = window[mapName];
     if (!map || typeof map.flyTo !== "function") return;
 
     map.flyTo([event.data.lat, event.data.lng], event.data.zoom);
+  });
+
+  if (!map || typeof map.on !== "function") return;
+
+  // 點一下節點就開文章：彈窗只是短暫的視覺回饋
+  map.on("popupopen", function (event) {
+    var popup = event.popup;
+    var element = popup.getElement();
+    var card = element && element.querySelector("[data-id]");
+    if (!card) return;
+
+    var id = card.getAttribute("data-id");
+    if (!id) return;
+
+    // 單獨開啟 map.html 時沒有母頁面，不需要通知
+    if (window.parent !== window) {
+      window.parent.postMessage(
+        { type: "openMemory", id: id },
+        window.location.origin
+      );
+    }
+
+    // 不讓彈窗一直擋在地圖上（手機上地圖只有 33% 高）
+    window.setTimeout(function () {
+      map.closePopup(popup);
+    }, 900);
   });
 })();
 </script>

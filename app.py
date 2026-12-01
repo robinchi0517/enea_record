@@ -12,6 +12,7 @@
 
 from __future__ import annotations
 
+import html
 import json
 import re
 import sys
@@ -177,8 +178,13 @@ def generate_map(markers: list[dict[str, Any]] | None = None) -> Path:
         folium.Marker(
             location=marker["coords"],
             tooltip=f'{marker["year"]} — {marker["summary"]}',
-            # 網址由 id 推導，與 docs/js/main.js 使用同一條規則
-            popup=f'<a href="{detail_page(marker["id"])}" target="details-frame">打開記憶</a>',
+            # 彈窗只是一張小卡：真正開頁面由 map.js 監聽 popupopen 後通知母頁面
+            popup=(
+                f'<div class="enea-popup" data-id="{html.escape(marker["id"])}">'
+                f'<span class="enea-popup-year">{html.escape(marker["year"])}</span>'
+                f'<span class="enea-popup-summary">{html.escape(marker["summary"])}</span>'
+                f"</div>"
+            ),
             icon=folium.Icon(
                 color=marker.get("color", "beige"),
                 icon=marker.get("icon", "leaf"),
@@ -191,8 +197,8 @@ def generate_map(markers: list[dict[str, Any]] | None = None) -> Path:
     m.save(str(OUTPUT_PATH))
     inject_custom_map_assets(OUTPUT_PATH, MAP_CSS_PATH, MAP_JS_PATH, m.get_name())
 
-    html = strip_unused_assets(OUTPUT_PATH.read_text(encoding="utf-8"))
-    OUTPUT_PATH.write_text(stabilize_ids(html), encoding="utf-8")
+    page = strip_unused_assets(OUTPUT_PATH.read_text(encoding="utf-8"))
+    OUTPUT_PATH.write_text(stabilize_ids(page), encoding="utf-8")
     return OUTPUT_PATH
 
 

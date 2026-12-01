@@ -73,18 +73,27 @@ html, body {
   gap: 8px;
 }
 
-.current-song {
+.song-select {
+  max-width: 200px;
+  min-width: 120px;
+  padding: 6px 8px;
+  font-family: inherit;
   font-size: 14px;
   color: #3a2f2a;
-  white-space: nowrap;
-  overflow: hidden;
+  background-color: #fdfdf9;
+  border: 1px solid #bfa78a;
+  border-radius: 6px;
+  cursor: pointer;
   text-overflow: ellipsis;
-  max-width: 200px;
+}
+
+.song-select:focus-visible {
+  outline: 2px solid #892f2f;
+  outline-offset: 1px;
 }
 
 .menu-toggle,
-.music-toggle,
-.random-song {
+.music-toggle {
   cursor: pointer;
   color: #3a2f2a;
   background: none;
@@ -98,15 +107,13 @@ html, body {
   padding: 10px;
 }
 
-.music-toggle,
-.random-song {
+.music-toggle {
   font-size: 14px;
   padding: 8px 12px;
 }
 
 .menu-toggle:focus-visible,
-.music-toggle:focus-visible,
-.random-song:focus-visible {
+.music-toggle:focus-visible {
   outline: 2px solid #892f2f;
   outline-offset: 1px;
 }
@@ -242,13 +249,12 @@ iframe#details {
   }
 
   .menu-toggle,
-  .music-toggle,
-  .random-song {
+  .music-toggle {
     font-size: 1.1em;
   }
 
-  .current-song {
-    max-width: 120px;
+  .song-select {
+    max-width: 150px;
     font-size: 12px;
   }
 
@@ -270,8 +276,9 @@ iframe#details {
               aria-expanded="false" aria-controls="menu" aria-label="開啟記憶選單">☰</button>
 
       <div class="music-controls">
-        <div class="current-song" id="current-song">載入中…</div>
-        <button class="random-song" id="random-song" type="button" aria-label="隨機換一首">⇄</button>
+        <select class="song-select" id="song-select" aria-label="選擇曲目">
+          <option>載入中…</option>
+        </select>
         <button class="music-toggle" id="music-toggle" type="button" aria-label="播放音樂">▶︎</button>
       </div>
     </div>

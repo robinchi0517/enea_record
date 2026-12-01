@@ -5,8 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const detailsFrame = document.getElementById('details');
   const mapFrame = document.getElementById('map-frame');
   const musicToggle = document.getElementById('music-toggle');
-  const randomSongButton = document.getElementById('random-song');
-  const currentSongLabel = document.getElementById('current-song');
+  const songSelect = document.getElementById('song-select');
   const detailsStatus = document.getElementById('details-status');
   const detailsStatusText = document.getElementById('details-status-text');
   const detailsStatusAction = document.getElementById('details-status-action');
@@ -18,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const markersById = new Map();
   let currentId = null;
+  let pendingId = null;
   let isOpen = false;
   let loadTimer = null;
   let statusLocked = false;
@@ -92,7 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
     openMemory(id);
   }
 
-  function openMemory(id) {
+  function openMemory(id, { fly = true } = {}) {
     const marker = markersById.get(id);
     if (!marker) {
       resetToHome();
@@ -103,20 +103,24 @@ document.addEventListener('DOMContentLoaded', () => {
     closeMenu();
 
     if (currentId === id) {
-      flyTo(marker);
+      // 已經在這一則了：從地圖點進來時不需要重載，也不用再飛一次
+      if (fly) flyTo(marker);
+      if (location.hash !== `#/${id}`) writeHash(id);
       return;
     }
 
     currentId = id;
+    pendingId = id;
     updateMenuSelection(id);
     detailsFrame.src = detailPage(id);
     startLoading();
-    flyTo(marker);
+    if (fly) flyTo(marker);
   }
 
   function resetToHome() {
     clearTimeout(loadTimer);
     statusLocked = false;
+    pendingId = null;
     const wasHome = currentId === null;
     currentId = null;
     updateMenuSelection(null);
@@ -201,6 +205,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const id = meta.getAttribute('content');
+
+    // 使用者快速連點不同節點時，前一個頁面的 load 可能晚到，忽略它
+    if (pendingId && id !== pendingId) return;
+    pendingId = null;
+
     hideStatus();
 
     if (id === 'main') {
@@ -212,13 +221,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (id !== currentId) {
-      // 使用者是從地圖彈窗進來的：補上網址狀態
       currentId = id;
       updateMenuSelection(id);
-      writeHash(id);
-      const marker = markersById.get(id);
-      if (marker) flyTo(marker);
     }
+
+    // 不論是選單、上一頁還是地圖點擊，最後都讓網址和畫面一致
+    if (location.hash !== `#/${id}`) writeHash(id);
   }
 
   detailsFrame.addEventListener('load', handleFrameLoad);
@@ -226,6 +234,17 @@ document.addEventListener('DOMContentLoaded', () => {
   // 上一頁／下一頁、手動改網址、點選單連結都會走到這裡
   window.addEventListener('hashchange', syncFromHash);
   window.addEventListener('popstate', syncFromHash);
+
+  // 地圖 iframe 點到節點時，會送 openMemory 過來（一次點擊就開文章）
+  window.addEventListener('message', (event) => {
+    if (event.origin !== location.origin) return;
+    if (!mapFrame || event.source !== mapFrame.contentWindow) return;
+
+    const data = event.data;
+    if (!data || data.type !== 'openMemory' || !data.id) return;
+
+    openMemory(data.id, { fly: false });
+  });
 
   /* ---------- 音樂 ---------- */
 
@@ -235,15 +254,13 @@ document.addEventListener('DOMContentLoaded', () => {
     musicToggle.setAttribute('aria-label', isMusicPlaying ? '暫停音樂' : '播放音樂');
   }
 
-  function updateCurrentSongLabel() {
-    if (!currentSongLabel) return;
-
-    if (!songs.length || currentSongIndex < 0) {
-      currentSongLabel.textContent = '尚未播放';
+  function updateSongSelection() {
+    if (!songSelect) return;
+    if (currentSongIndex < 0) {
+      songSelect.selectedIndex = -1;
       return;
     }
-
-    currentSongLabel.textContent = songs[currentSongIndex].title;
+    songSelect.value = String(currentSongIndex);
   }
 
   function loadSongByIndex(index, autoplay = false) {
@@ -251,7 +268,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const song = songs[index];
     currentSongIndex = index;
-    updateCurrentSongLabel();
+    updateSongSelection();
 
     if (autoplay) {
       player.loadVideoById(song.id, 0, 'large');
@@ -271,17 +288,14 @@ document.addEventListener('DOMContentLoaded', () => {
     loadSongByIndex(currentSongIndex);
   }
 
-  function pickRandomSong() {
-    if (!songs.length) return;
+  function playSelectedSong() {
+    if (!songs.length || !songSelect) return;
 
-    let nextIndex = currentSongIndex;
-    if (songs.length > 1) {
-      while (nextIndex === currentSongIndex) {
-        nextIndex = Math.floor(Math.random() * songs.length);
-      }
-    }
+    // 下拉選單的預設行為：選了就播
+    const index = Number(songSelect.value);
+    if (!Number.isInteger(index) || index < 0 || index >= songs.length) return;
 
-    loadSongByIndex(nextIndex);
+    loadSongByIndex(index, true);
   }
 
   function toggleMusic() {
@@ -326,7 +340,7 @@ document.addEventListener('DOMContentLoaded', () => {
           isMusicPlaying = false;
           loadInitialSong();
           updatePlayButton();
-          updateCurrentSongLabel();
+          updateSongSelection();
         },
         onStateChange: (event) => {
           if (event.data === YT.PlayerState.PLAYING) {
@@ -347,10 +361,8 @@ document.addEventListener('DOMContentLoaded', () => {
     musicToggle.addEventListener('click', toggleMusic);
   }
 
-  if (randomSongButton) {
-    randomSongButton.addEventListener('click', () => {
-      pickRandomSong();
-    });
+  if (songSelect) {
+    songSelect.addEventListener('change', playSelectedSong);
   }
 
   if (toggle) {
@@ -370,15 +382,31 @@ document.addEventListener('DOMContentLoaded', () => {
     })
     .then((data) => {
       songs = Array.isArray(data) ? data : [];
-      if (songs.length) {
-        currentSongIndex = 0;
-        loadInitialSong();
-        updateCurrentSongLabel();
+      if (!songs.length) throw new Error('清單是空的');
+
+      if (songSelect) {
+        songSelect.innerHTML = '';
+        songs.forEach((song, index) => {
+          const option = document.createElement('option');
+          option.value = String(index);
+          option.textContent = song.title;
+          songSelect.appendChild(option);
+        });
       }
+
+      currentSongIndex = 0;
+      updateSongSelection();
+      loadInitialSong();
     })
     .catch((err) => {
       console.error('載入 music.json 出錯:', err);
-      if (currentSongLabel) currentSongLabel.textContent = '清單載入失敗';
+      if (songSelect) {
+        songSelect.innerHTML = '';
+        const option = document.createElement('option');
+        option.textContent = '清單載入失敗';
+        songSelect.appendChild(option);
+        songSelect.disabled = true;
+      }
     });
 
   if (window.YT && window.YT.Player) {
