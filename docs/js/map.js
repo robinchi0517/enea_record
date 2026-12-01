@@ -6,6 +6,8 @@
   var mapName = "__MAP_NAME__";
 
   window.addEventListener("message", function (event) {
+    // 只接受同源頁面送來的指令
+    if (event.origin !== window.location.origin) return;
     if (!event.data || event.data.type !== "flyTo") return;
 
     // 直接指定名稱，不再掃描 window 猜哪個物件是地圖

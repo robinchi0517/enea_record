@@ -27,9 +27,44 @@ BASE_DIR = Path(__file__).resolve().parent
 CONTENT_DIR = BASE_DIR / "content"
 TEMPLATE_PATH = BASE_DIR / "templates" / "detail.html"
 OUTPUT_DIR = BASE_DIR / "docs" / "details"
+SITE_URL = "https://robinchi0517.github.io/enea_record"
+OG_IMAGE = f"{SITE_URL}/assets/og-image.png"
 
 # 只有這些副檔名會被視為「由 content/ 產生」的產物
 GENERATED_SUFFIXES = (".html",)
+
+
+def make_description(body: str, limit: int = 90) -> str:
+    """取正文第一段當 meta description，沒有 front matter 描述時使用。"""
+    # 引文通常是詩意片段，當描述不如正文第一段精準
+    plain = re.sub(r"<blockquote>.*?</blockquote>", "", body, flags=re.S)
+
+    text = ""
+    for paragraph in re.findall(r"<p>(.*?)</p>", plain, re.S):
+        text = re.sub(r"<[^>]+>", "", paragraph)
+        text = html.unescape(text).replace("\u3000", " ")
+        text = re.sub(r"\s+", " ", text).strip()
+        if text:
+            break
+    if not text:
+        text = re.sub(r"<[^>]+>", " ", plain)
+        text = html.unescape(text).replace("\u3000", " ")
+        text = re.sub(r"\s+", " ", text).strip()
+    if len(text) > limit:
+        text = text[:limit].rstrip() + "…"
+    return text
+
+
+def render_page(template: str, source: Path, body: str, title: str, description: str) -> str:
+    page_id = source.stem
+    return (
+        template.replace("{id}", html.escape(page_id))
+        .replace("{title}", html.escape(title))
+        .replace("{description}", html.escape(description, quote=True))
+        .replace("{canonical}", html.escape(f"{SITE_URL}/details/{page_id}.html", quote=True))
+        .replace("{og_image}", html.escape(OG_IMAGE, quote=True))
+        .replace("{content}", body)
+    )
 
 
 def prepare(text: str) -> str:
@@ -69,10 +104,12 @@ def build_pages() -> int:
         else:
             title = title_values[0]
 
-        page = (
-            template.replace("{title}", html.escape(title))
-            .replace("{content}", body)
-        )
+        description_values = md.Meta.get("description")
+        description = (
+            description_values[0].strip() if description_values else ""
+        ) or make_description(body)
+
+        page = render_page(template, source, body, title, description)
         (OUTPUT_DIR / f"{source.stem}.html").write_text(page, encoding="utf-8")
         rendered += 1
 

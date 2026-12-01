@@ -1,20 +1,233 @@
 document.addEventListener('DOMContentLoaded', () => {
   const toggle = document.getElementById('menu-toggle');
   const menu = document.getElementById('menu');
+  const menuStatus = document.getElementById('menu-status');
   const detailsFrame = document.getElementById('details');
   const mapFrame = document.getElementById('map-frame');
   const musicToggle = document.getElementById('music-toggle');
   const randomSongButton = document.getElementById('random-song');
   const currentSongLabel = document.getElementById('current-song');
+  const detailsStatus = document.getElementById('details-status');
+  const detailsStatusText = document.getElementById('details-status-text');
+  const detailsStatusAction = document.getElementById('details-status-action');
 
   // 與 app.py 的 detail_page() 同一條規則：詳情頁網址一律由 id 推導
   const detailPage = (id) => `details/${id}.html`;
+  const MAIN_PAGE = 'details/main.html';
+  const HASH_PATTERN = /^#\/([A-Za-z0-9_-]+)$/;
 
+  const markersById = new Map();
+  let currentId = null;
   let isOpen = false;
+  let loadTimer = null;
+  let statusLocked = false;
+
   let isMusicPlaying = false;
   let player = null;
   let songs = [];
   let currentSongIndex = -1;
+
+  /* ---------- 載入中／失敗提示 ---------- */
+
+  function showStatus(text, actionLabel, action) {
+    if (!detailsStatus) return;
+    detailsStatusText.textContent = text;
+    if (actionLabel && action) {
+      detailsStatusAction.textContent = actionLabel;
+      detailsStatusAction.hidden = false;
+      detailsStatusAction.onclick = action;
+    } else {
+      detailsStatusAction.hidden = true;
+      detailsStatusAction.onclick = null;
+    }
+    detailsStatus.hidden = false;
+  }
+
+  function hideStatus() {
+    if (!detailsStatus) return;
+    detailsStatus.hidden = true;
+  }
+
+  function startLoading() {
+    statusLocked = false;
+    showStatus('載入中…', null, null);
+    clearTimeout(loadTimer);
+    // 網路卡住時不要讓「載入中…」永遠停在那裡
+    loadTimer = setTimeout(() => {
+      if (!detailsStatus || detailsStatus.hidden) return;
+      showError('載入逾時，請檢查網路連線後重試。');
+    }, 10000);
+  }
+
+  function showError(text) {
+    clearTimeout(loadTimer);
+    statusLocked = true;
+    showStatus(text, '回到故事開頭', resetToHome);
+  }
+
+  /* ---------- 網址狀態（#/1644） ---------- */
+
+  function idFromHash() {
+    const match = HASH_PATTERN.exec(location.hash);
+    return match ? match[1] : null;
+  }
+
+  function writeHash(id) {
+    const hash = id ? `#/${id}` : '';
+    if (location.hash === hash) return;
+    history.pushState(id ? { id } : null, '', hash || location.pathname + location.search);
+  }
+
+  function clearHash() {
+    if (!location.hash) return;
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+
+  function syncFromHash() {
+    const id = idFromHash();
+    if (!id) {
+      if (currentId) resetToHome();
+      return;
+    }
+    openMemory(id);
+  }
+
+  function openMemory(id) {
+    const marker = markersById.get(id);
+    if (!marker) {
+      resetToHome();
+      showError('找不到這則記憶。');
+      return;
+    }
+
+    closeMenu();
+
+    if (currentId === id) {
+      flyTo(marker);
+      return;
+    }
+
+    currentId = id;
+    updateMenuSelection(id);
+    detailsFrame.src = detailPage(id);
+    startLoading();
+    flyTo(marker);
+  }
+
+  function resetToHome() {
+    clearTimeout(loadTimer);
+    statusLocked = false;
+    const wasHome = currentId === null;
+    currentId = null;
+    updateMenuSelection(null);
+    clearHash();
+    if (wasHome) {
+      hideStatus();
+      return;
+    }
+    detailsFrame.src = MAIN_PAGE;
+    startLoading();
+  }
+
+  function flyTo(marker) {
+    if (!mapFrame || !mapFrame.contentWindow) return;
+    mapFrame.contentWindow.postMessage(
+      {
+        type: 'flyTo',
+        lat: marker.coords[0],
+        lng: marker.coords[1],
+        zoom: marker.zoom
+      },
+      location.origin
+    );
+  }
+
+  /* ---------- 選單 ---------- */
+
+  function closeMenu() {
+    if (!isOpen) return;
+    isOpen = false;
+    menu.classList.remove('open');
+    toggle.textContent = '☰';
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', '開啟記憶選單');
+  }
+
+  function updateMenuSelection(id) {
+    menu.querySelectorAll('.menu-item').forEach((item) => {
+      const active = id !== null && item.dataset.id === id;
+      if (active) {
+        item.setAttribute('aria-current', 'true');
+      } else {
+        item.removeAttribute('aria-current');
+      }
+    });
+  }
+
+  function buildMenu(markers) {
+    markers
+      .filter((marker) => marker && marker.id)
+      .forEach((marker) => {
+        markersById.set(marker.id, marker);
+
+        // 用 <a href="#/id">：可鍵盤操作、可右鍵複製連結、瀏覽器上一頁也有效
+        const link = document.createElement('a');
+        link.className = 'menu-item';
+        link.href = `#/${marker.id}`;
+        link.dataset.id = marker.id;
+        link.textContent = marker.title;
+        menu.appendChild(link);
+      });
+  }
+
+  /* ---------- 詳情 iframe 載入結果 ---------- */
+
+  function handleFrameLoad() {
+    clearTimeout(loadTimer);
+    if (statusLocked) return;
+
+    let doc = null;
+    try {
+      doc = detailsFrame.contentDocument;
+    } catch (error) {
+      doc = null;
+    }
+
+    const meta = doc ? doc.querySelector('meta[name="enea-page"]') : null;
+    if (!meta) {
+      // 404 頁面或非本站頁面，都不會帶這個標記
+      showError('載入失敗，找不到這則記憶。');
+      return;
+    }
+
+    const id = meta.getAttribute('content');
+    hideStatus();
+
+    if (id === 'main') {
+      // 深連結剛開啟時，首頁 iframe 可能先載入完成；此時不要蓋掉 #/id
+      if (idFromHash()) return;
+      currentId = null;
+      updateMenuSelection(null);
+      return;
+    }
+
+    if (id !== currentId) {
+      // 使用者是從地圖彈窗進來的：補上網址狀態
+      currentId = id;
+      updateMenuSelection(id);
+      writeHash(id);
+      const marker = markersById.get(id);
+      if (marker) flyTo(marker);
+    }
+  }
+
+  detailsFrame.addEventListener('load', handleFrameLoad);
+
+  // 上一頁／下一頁、手動改網址、點選單連結都會走到這裡
+  window.addEventListener('hashchange', syncFromHash);
+  window.addEventListener('popstate', syncFromHash);
+
+  /* ---------- 音樂 ---------- */
 
   function updatePlayButton() {
     if (!musicToggle) return;
@@ -145,11 +358,16 @@ document.addEventListener('DOMContentLoaded', () => {
       isOpen = !isOpen;
       menu.classList.toggle('open', isOpen);
       toggle.textContent = isOpen ? '✖' : '☰';
+      toggle.setAttribute('aria-expanded', String(isOpen));
+      toggle.setAttribute('aria-label', isOpen ? '關閉記憶選單' : '開啟記憶選單');
     });
   }
 
   fetch('music.json')
-    .then((res) => res.json())
+    .then((res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    })
     .then((data) => {
       songs = Array.isArray(data) ? data : [];
       if (songs.length) {
@@ -160,6 +378,7 @@ document.addEventListener('DOMContentLoaded', () => {
     })
     .catch((err) => {
       console.error('載入 music.json 出錯:', err);
+      if (currentSongLabel) currentSongLabel.textContent = '清單載入失敗';
     });
 
   if (window.YT && window.YT.Player) {
@@ -169,34 +388,17 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   fetch('markers.json')
-    .then((res) => res.json())
+    .then((res) => {
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return res.json();
+    })
     .then((markers) => {
-      markers.filter((marker) => marker && marker.id).forEach((marker) => {
-        const item = document.createElement('div');
-        item.textContent = marker.title;
-        item.classList.add('menu-item');
-        item.style.cursor = 'pointer';
-        item.style.padding = '5px';
-        item.addEventListener('click', () => {
-          detailsFrame.src = detailPage(marker.id);
-
-          if (mapFrame && mapFrame.contentWindow) {
-            mapFrame.contentWindow.postMessage({
-              type: 'flyTo',
-              lat: marker.coords[0],
-              lng: marker.coords[1],
-              zoom: marker.zoom
-            }, '*');
-          }
-
-          menu.classList.remove('open');
-          toggle.textContent = '☰';
-          isOpen = false;
-        });
-        menu.appendChild(item);
-      });
+      if (!Array.isArray(markers)) throw new Error('markers.json 格式錯誤');
+      buildMenu(markers);
+      syncFromHash();
     })
     .catch((err) => {
       console.error('載入 markers.json 出錯:', err);
+      if (menuStatus) menuStatus.hidden = false;
     });
 });

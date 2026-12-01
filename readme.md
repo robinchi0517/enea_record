@@ -14,6 +14,7 @@
 | 全部重建（內文 + 地圖） | `python build.py` |
 | 只重建詳情頁 | `python build.py --pages` |
 | 只重建地圖 | `python build.py --map` 或 `python app.py` |
+| 檢查資料與產物是否一致 | `python check.py` |
 | 本機預覽 | `python -m http.server --directory docs 8000` |
 
 ---
@@ -28,6 +29,9 @@
 | 漢堡選單 | 由 `docs/markers.json` 動態產生 25 個項目，順序即 JSON 陣列順序。點擊後：右側換頁 + 地圖 `flyTo` 到該節點（使用該筆的 `zoom`）。 |
 | 詳情頁 | 內容寫在 `content/*.md`，由 `build.py` 產生成 `docs/details/<id>.html`，共用 `details/details.css`，可直接用網址開啟。首頁預設載入 `details/main.html`（世界觀導言）。 |
 | 音樂播放器 | 右上角 ▶︎ / ⇄。使用 YouTube iframe API，清單來自 `docs/music.json`（8 首），可播放／暫停、隨機換一首，播放結束會重播同一首。播放器本身隱藏（1px）。 |
+| 網址狀態 | 每一則記憶都有自己的網址（`…/#/1728`）：可重新整理、可加到書籤、可直接分享、瀏覽器上一頁／下一頁都能用。 |
+| 載入與錯誤提示 | 切換記憶時顯示「載入中…」；載入失敗或逾時會顯示提示與「回到故事開頭」按鈕。`docs/404.html` 是自訂的找不到頁面。 |
+| 社群分享 | 具備 Open Graph／Twitter Card 標籤、`og:image` 分享圖、favicon 與 `description`，分享到社群會顯示標題與縮圖。 |
 | 視覺分類 | `beige`＝主線事件、`darkgreen`+`bookmark`＝小說、`darkpurple`+`folder`＝資料類（如 1866 新聞、2024 公司）。 |
 
 ---
@@ -38,6 +42,7 @@
 enea_record/
 ├─ build.py                 # ★ 建置入口：Markdown → 詳情頁，並呼叫 app.py 產地圖
 ├─ app.py                   # 地圖產生器（Folium），也可單獨執行
+├─ check.py                 # 一致性檢查（不修改檔案），可接到 CI 或 push 前手動跑
 ├─ requirements.txt         # folium、markdown（皆鎖版本）
 ├─ readme.md
 ├─ content/                 # ★ 內文來源（Markdown）
@@ -45,20 +50,25 @@ enea_record/
 │  ├─ 1644.md …             # 各則記憶，檔名 = 節點 id
 │
 ├─ templates/
-│  └─ detail.html           # 詳情頁版面模板（{title} / {content}）
+│  └─ detail.html           # 詳情頁版面模板（title / description / canonical 等）
 │
 └─ docs/                    # ★ 唯一會被發布的資料夾
    ├─ index.html            # 主頁：地圖 iframe + 詳情 iframe + 選單 + 音樂控制
+   ├─ 404.html              # GitHub Pages 的找不到頁面
    ├─ map.html              # app.py 產生，勿手改
    ├─ markers.json          # 唯一一份節點資料
    ├─ music.json            # 播放清單
+   ├─ favicon.svg           # 網站圖示（向量）
+   ├─ favicon-32.png        # 網站圖示（PNG 備援）
+   ├─ apple-touch-icon.png  # iOS 主畫面圖示
+   ├─ assets/og-image.png   # 社群分享縮圖（1200×630）
    ├─ css/map.css           # 地圖樣式「來源」，會被內嵌進 map.html
-   ├─ js/main.js            # 選單、音樂、postMessage 邏輯
+   ├─ js/main.js            # 選單、音樂、hash 狀態、載入提示
    ├─ js/map.js             # 地圖端接收 flyTo 的腳本「來源」，會被內嵌進 map.html
    └─ details/
       ├─ details.css        # 詳情頁樣式
       ├─ 1644.html …        # build.py 產生，勿手改
-      └─ 1694_1.png         # 內文插圖
+      └─ 1694_1.webp        # 內文插圖（WebP）
 ```
 
 **版控範圍：** `build.py`、`app.py`、`requirements.txt`、`content/`、`templates/`、`docs/` 全部進版控。
@@ -81,6 +91,7 @@ docs/markers.json ──► docs/js/main.js ──► 選單、flyTo
 
 - 節點資料**只有一份**：`docs/markers.json`，產圖與前端選單共用。
 - 詳情頁網址一律由 `id` 推導（`details/<id>.html`），`app.py` 與 `js/main.js` 用同一條規則。
+- 網址狀態記在 hash（`#/1728`），由 `js/main.js` 讀寫；iframe 內頁面會帶 `<meta name="enea-page">`，用來判斷目前顯示的是哪一則記憶。
 - `map.html` 的節點 id 已固定化（每次產出結果相同），所以 git diff 只會反映真正的改動。
 
 ---
@@ -140,6 +151,7 @@ title: 1740 — 義大利，威尼斯。
 ```
 
 - 最上面 `---` 區塊是 front matter，`title` 會變成瀏覽器分頁標題，**必填**。
+- 選填 `description:` 可以自訂社群分享與搜尋結果的摘要；沒寫的話會自動取正文第一段（最多 90 字）。
 - 行首的兩個全形空格（`　　`）就是段首縮排，會被完整保留。
 
 **步驟 2：新增節點資料**，在 `docs/markers.json` 的陣列中插入一筆（不用填網址，程式用 `id` 推導）：
@@ -206,11 +218,14 @@ Markdown 支援的寫法（本站在用的子集）：
 | `> 引文` | 引言區塊（可多行） |
 | `- 項目` | 清單 |
 | `---` | 分隔線 |
-| `![說明](圖片.png)` | 圖片，圖檔放 `docs/details/` |
+| `![說明](圖片.webp)` | 圖片，圖檔放 `docs/details/` |
 | `[文字](https://…)` | 連結 |
 | 行首 `　　`（全形空格） | 段首縮排，會被保留 |
 
 內文若要出現字面上的 `*`，請寫 `\*`。
+
+**分享某一則記憶**：每一則記憶都有自己的網址，例如 `https://robinchi0517.github.io/enea_record/#/1728`。
+在選單上按右鍵「複製連結網址」即可取得。使用者打開這個網址時，會直接載入該則內容並把地圖移到對應位置。
 
 ---
 
@@ -281,6 +296,7 @@ python -m http.server --directory docs 8000
 ### 4.9 發布
 
 ```powershell
+python check.py     # 先確認沒有漏掉的建置或壞連結
 git add -A          # 只會加入未被 .gitignore 排除的檔案
 git commit -m "新增 1740 記憶"
 git push origin main
@@ -306,6 +322,43 @@ git push origin main
 ```
 
 存檔推上去就好，不用重建。
+
+---
+
+### 4.11 檢查資料與產物（`python check.py`）
+
+`check.py` 是唯讀檢查，不會修改任何檔案；有錯誤時回傳 1，可以接到 CI 或 push 前手動執行。
+
+```powershell
+python check.py
+```
+
+正常輸出：
+
+```
+檢查通過：25 個節點、0 個警告
+```
+
+有問題時：
+
+```
+[錯誤] 節點 1740 找不到 content/1740.md
+[警告] content/1750.md 沒有對應的地圖節點
+檢查失敗：1 個錯誤、1 個警告
+```
+
+它會檢查：
+
+| 範圍 | 內容 |
+| --- | --- |
+| `docs/markers.json` | JSON 格式、必填欄位、id 格式與重複、座標範圍、色名是否合法 |
+| `content/` | 每個節點都有 `.md`、front matter 有 `title`、有沒有孤兒內容 |
+| `docs/details/` | 每個節點都有產物、`enea-page` 標記正確、標題與 `.md` 一致（抓「忘記重建」） |
+| `docs/map.html` | 每個節點都有彈窗連結、沒有殘留隨機 id、沒有多餘的 CDN |
+| 站內連結 | 所有 `href`／`src` 的相對路徑都指向存在的檔案 |
+| 其他資源 | `music.json`、favicon、`og-image.png`、`404.html`、首頁 meta |
+
+建議每次 push 前固定跑一次，可以把「忘記重建」「刪圖沒改路徑」這類問題擋下來。
 
 ---
 
@@ -341,6 +394,10 @@ git push origin main
 | 改了 `map.css` 沒變化 | 樣式是內嵌在 `map.html` 裡 | `python build.py --map` |
 | 內文縮排不見 | 手動把行首全形空格刪掉了 | 保留每段開頭的 `　　` |
 | 段落被拆成兩段 | 段落中間空了一行 | 段落內換行不要空行 |
+| 「標題與 content 不一致」 | 改了內文沒重建 | `python build.py --pages` |
+| 「連到不存在的檔案」 | 圖片改名或刪除，但 md 還指著舊檔 | 修正 md 的路徑，再重建 |
+| 畫面一直停在「載入中…」 | 詳情頁載入失敗或逾時 | 按「回到故事開頭」重試，或檢查 `docs/details/<id>.html` 是否存在 |
+| 分享出去的連結打開是首頁 | 網址沒有帶 `#/id` | 從選單項目右鍵「複製連結網址」 |
 | 音樂沒聲音 | 瀏覽器自動播放限制／YouTube 內嵌被擋 | 手動點 ▶︎；確認網路可連 YouTube |
 
 ---
@@ -351,7 +408,8 @@ git push origin main
 - [ ] `docs/markers.json` 的 `id` 與檔名一致
 - [ ] 已跑 `python build.py` 且沒有錯誤
 - [ ] `docs/details/<id>.html` 有跟著更新
-- [ ] 本機預覽：選單、彈窗、flyTo、音樂都正常
+- [ ] `python check.py` 通過（0 個錯誤）
+- [ ] 本機預覽：選單、hash 網址、載入提示、彈窗、flyTo、音樂都正常
 - [ ] `git status` 只包含預期的變更
 - [ ] push 後開無痕視窗確認線上版本
 
@@ -359,7 +417,8 @@ git push origin main
 
 ## 8. 已知限制
 
-- 重新整理後會回到 `details/main.html` 與地圖初始視角，瀏覽狀態不會保留、也無法分享「某一則記憶」的組合連結。
 - 詳情頁字級仍是 `0.8em`（約 12.8px），小螢幕閱讀偏小。
 - Markdown 只支援第 4.4 節列出的子集；表格、程式碼區塊等語法不會被正確解析。
 - `map.html` 是產物，任何手動修改都會在下次建置時消失。
+- 音樂依賴 YouTube 內嵌，某些網路環境或地區可能無法播放。
+- 社群平台會快取 `og:image`；換了分享圖之後，舊連結的縮圖可能過一陣子才更新。

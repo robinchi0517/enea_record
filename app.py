@@ -18,9 +18,6 @@ import sys
 from pathlib import Path
 from typing import Any
 
-import folium
-from folium.plugins import MarkerCluster
-
 BASE_DIR = Path(__file__).resolve().parent
 DOCS_DIR = BASE_DIR / "docs"
 MARKERS_PATH = DOCS_DIR / "markers.json"
@@ -152,6 +149,10 @@ def stabilize_ids(html: str) -> str:
 
 
 def generate_map(markers: list[dict[str, Any]] | None = None) -> Path:
+    # 延後匯入：讓 check.py 之類的工具不必安裝 folium 也能讀資料
+    import folium
+    from folium.plugins import MarkerCluster
+
     if markers is None:
         markers = load_markers()
 
